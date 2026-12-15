@@ -1,0 +1,20 @@
+{
+  "name": "access-qa",
+  "private": true,
+  "version": "2.0.0",
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "playwright test",
+    "test:visible": "playwright test --headed",
+    "test:unit": "node --test tests/unit/estado.unit.cjs",
+    "validate": "node scripts/validar-contenido.cjs",
+    "report": "playwright show-report",
+    "check": "node --check src/app.js && node --check src/lecciones.js && node --check src/contenido/fundamentos.js && node --check src/estado.js && node --check scripts/validar-contenido.cjs && node --check server.cjs && node scripts/validar-contenido.cjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@playwright/test": "1.56.1",
+    "playwright-core": "1.56.1",
+    "prettier": "3.5.3"
+  }
+}

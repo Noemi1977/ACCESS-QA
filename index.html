@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" /><meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    /><title>ACCESS QA · Mi curso de accesibilidad</title>
+
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <b>ACCESS QA</b>
+        <nav aria-label="Mi espacio">
+          <a href="#heading" id="academy">Academia</a
+          ><a href="#lab" id="jump">Laboratorio</a
+          ><a href="#library" id="guide">Biblioteca WCAG</a
+          ><a href="#book" id="noteslink">Mi cuaderno</a>
+        </nav>
+      </header>
+      <details id="library">
+        <summary>Buscar requisitos y lecciones</summary>
+        <label for="filter">Tema o criterio WCAG</label
+        ><input
+          id="filter"
+          type="search"
+          placeholder="Ej. foco, 2.1.1 o contraste"
+        />
+        <p id="count" role="status"></p>
+        <div id="matches"></div>
+      </details>
+
+      <div id="home">
+        <div class="hero">
+          <div>
+            <div class="eyebrow">CURSO DE ACCESIBILIDAD WEB</div>
+            <strong id="welcome">Aprende a detectar barreras</strong>
+            <p id="resumeTitle"></p>
+            <button id="resume">Empezar el curso →</button>
+          </div>
+          <svg viewBox="0 0 360 245" aria-hidden="true" focusable="false">
+            <circle cx="185" cy="122" r="117" fill="#22716f" />
+            <circle
+              cx="185"
+              cy="122"
+              r="104"
+              fill="none"
+              stroke="#74cabb"
+              stroke-dasharray="3 7"
+            />
+            <g transform="rotate(-6 180 120)">
+              <rect
+                x="57"
+                y="46"
+                width="238"
+                height="155"
+                rx="14"
+                fill="#071f34"
+                opacity=".5"
+              />
+              <rect
+                x="57"
+                y="38"
+                width="238"
+                height="155"
+                rx="14"
+                fill="#ecfffa"
+              />
+              <path d="M57 69H295" stroke="#b7e5df" stroke-width="2" />
+              <g fill="#128477">
+                <circle cx="75" cy="54" r="4" />
+                <circle cx="89" cy="54" r="4" />
+                <circle cx="103" cy="54" r="4" />
+              </g>
+              <rect
+                x="76"
+                y="87"
+                width="64"
+                height="77"
+                rx="9"
+                fill="#0c5258"
+              />
+              <g
+                stroke="#c1ffe4"
+                stroke-width="5"
+                stroke-linecap="round"
+                fill="none"
+              >
+                <circle cx="108" cy="106" r="5" fill="#c1ffe4" />
+                <path
+                  d="M91 117Q108 123 125 117M108 122V133L98 150M108 133L118 150"
+                />
+              </g>
+              <path
+                d="M161 94H249M161 108H220"
+                stroke="#91bab8"
+                stroke-linecap="round"
+                stroke-width="7"
+              />
+              <rect
+                x="155"
+                y="126"
+                width="113"
+                height="38"
+                rx="8"
+                fill="none"
+                stroke="#0f716a"
+                stroke-dasharray="5 3"
+                stroke-width="2"
+              />
+              <rect
+                x="161"
+                y="132"
+                width="101"
+                height="26"
+                rx="5"
+                fill="#158376"
+              />
+              <path
+                d="M188 145H233"
+                stroke="#fff"
+                stroke-width="5"
+                stroke-linecap="round"
+              />
+            </g>
+            <path
+              d="M229 142L284 168L262 174L278 201L263 209L248 181L232 198Z"
+              fill="#ffce77"
+              stroke="#0b3440"
+              stroke-width="4"
+              stroke-linejoin="round"
+            />
+            <circle cx="294" cy="44" r="30" fill="#aaf7d7" />
+            <path
+              d="M281 45L290 54L308 35"
+              fill="none"
+              stroke="#114843"
+              stroke-width="6"
+              stroke-linecap="round"
+            />
+            <path
+              d="M28 66H50M39 55V77M300 128H320M310 118V138"
+              stroke="#ffe1a0"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+        <div class="stats">
+          <div class="eyebrow">MI PROGRESO</div>
+          <div id="ring"><b id="percent">0 %</b></div>
+          <span id="score" role="status"></span>
+          <progress
+            id="bar"
+            max="22"
+            value="0"
+            aria-label="Lecciones superadas"
+          ></progress>
+        </div>
+      </div>
+      <div class="layout">
+        <aside aria-label="Ruta de aprendizaje">
+          <b>Ruta de aprendizaje</b>
+          <div id="route"></div>
+        </aside>
+        <div class="lesson">
+          <label for="index">Temario · WCAG 2.2</label
+          ><select id="index"></select>
+
+          <section>
+            <div class="tag" id="unit"></div>
+            <h1 tabindex="-1" id="heading"></h1>
+            <div class="audio">
+              <button id="speak" class="light">Escuchar lección</button
+              ><button id="stop" class="light">Detener</button
+              ><small id="voice" role="status"></small>
+            </div>
+            <details id="intro">
+              <summary>Fundamentos en seis pasos</summary>
+              <div id="basics"></div>
+              <button id="backStep" class="light">Anterior</button
+              ><button id="advance">Siguiente paso</button>
+            </details>
+            <p id="lead"></p>
+            <h2>La clave para entenderlo</h2>
+            <div id="theory"></div>
+            <div class="box">
+              <b>Ejemplo</b>
+              <p id="example"></p>
+            </div>
+            <h2>Cómo lo probaría en QA</h2>
+            <p id="task"></p>
+            <div id="topicExtra"></div>
+            <div id="refs"></div>
+            <details id="lab">
+              <summary>Laboratorio · Prueba una reserva con teclado</summary>
+              <h2>¿Puedes reservar tu plaza?</h2>
+              <p>
+                Activa «Empezar» y deja el ratón a un lado. El foco es el borde
+                que te indica dónde estás. Usa <kbd>Tab</kbd> para avanzar,
+                <kbd>Mayús + Tab</kbd> para volver e <kbd>Intro</kbd> para
+                activar un botón.
+              </p>
+              <button id="start">Empezar</button>
+              <section>
+                <small id="version"
+                  >VERSIÓN A · Simulación con un fallo intencionado</small
+                >
+                <h2>Taller de fotografía</h2>
+                <label for="alias">Nombre de prueba</label
+                ><input id="alias" value="Luna" />
+                <span id="slot"
+                  ><span role="button" class="mock">Reservar plaza</span></span
+                >
+                <button class="light" id="cancel">Cancelar</button>
+                <div role="status" id="state"></div>
+                <small
+                  >Reserva ficticia. Ningún dato sale de esta página.</small
+                >
+              </section>
+              <section>
+                <h2>Tu primera incidencia</h2>
+                <p>
+                  Repite la prueba con ratón. Compara los resultados y anota qué
+                  le ocurre a quien solo usa el teclado.
+                </p>
+                <label for="steps">Pasos para reproducirlo</label
+                ><textarea id="steps" rows="2"></textarea>
+                <label for="actual">Resultado observado</label
+                ><textarea id="actual" rows="2"></textarea>
+                <label for="expected">Resultado esperado</label
+                ><textarea id="expected" rows="2"></textarea>
+                <label for="impact">Impacto para la persona</label
+                ><textarea id="impact" rows="2"></textarea>
+                <button id="save">Descargar incidencia (.txt)</button
+                ><small
+                  >La incidencia se conserva en este navegador si lo permite.
+                  Descárgala para guardar una copia.</small
+                >
+              </section>
+              <details>
+                <summary>Ver solución y probar la corrección</summary>
+                <p>
+                  En A, al pulsar Tab desde el nombre, el foco salta a
+                  «Cancelar». «Reservar plaza» funciona con ratón, pero quien
+                  usa solo el teclado no puede completar la reserva.
+                </p>
+                <p>
+                  El control imita un botón sin implementar su comportamiento de
+                  teclado. En B usamos un botón HTML nativo. Repite los mismos
+                  pasos. Deberías poder llegar a «Reservar plaza» y confirmar
+                  con Intro o con la barra espaciadora.
+                </p>
+                <button id="fixed">Probar versión B</button
+                ><button class="light" id="again">Volver a la A</button>
+                <p>
+                  <a
+                    href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html"
+                    >WCAG 2.2 · 2.1.1 Teclado (nivel A)</a
+                  >
+                </p>
+              </details>
+            </details>
+            <h2>Comprueba lo aprendido</h2>
+            <p id="question"></p>
+            <div id="quiz"></div>
+            <p role="status" id="feedback"></p>
+            <label for="note">Mis apuntes de esta lección</label
+            ><textarea
+              rows="4"
+              placeholder="¿Qué duda quiero llevar al curso? ¿Qué ejemplo me ayuda a recordarlo?"
+              id="note"
+            ></textarea>
+            <div id="store"></div>
+            <div class="row">
+              <button id="prev" class="light">Anterior</button
+              ><button id="next">Siguiente lección →</button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <details id="book">
+        <summary>Mi cuaderno · Repaso y copia de apuntes</summary>
+        <p>
+          El progreso cuenta una lección por cada pregunta acertada. Puedes
+          avanzar libremente y volver a practicar.
+        </p>
+        <div id="list"></div>
+        <button id="export">Descargar cuaderno (.txt)</button>
+        <p>
+          Los apuntes se guardan en este navegador si lo permite. Si cambias de
+          dispositivo, mueves el archivo o borras los datos, podrías perderlos.
+          Descarga una copia para conservarlos.
+        </p>
+      </details>
+      <details>
+        <summary>Alcance y referencias</summary>
+        <p>
+          Curso inicial para QA funcional con una selección de criterios de
+          nivel A y AA. Incluye doce lecciones prácticas y diez temas de
+          Fundamentos con teoría, comparativas y cuestionario. Las explicaciones
+          resumen la norma. Consulta los requisitos completos, sus excepciones y
+          el alcance de tu proyecto antes de emitir una evaluación.
+        </p>
+        <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2 · W3C</a> ·
+        <a href="https://www.w3.org/WAI/WCAG22/Understanding/"
+          >Guías de interpretación (en inglés)</a
+        >
+      </details>
+    </main>
+    <script src="src/lecciones.js"></script>
+    <script src="src/contenido/fundamentos.js"></script>
+    <script src="src/estado.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>
