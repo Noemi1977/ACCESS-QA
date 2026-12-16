@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mis clases · ACCESS QA</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: auto;
+        max-width: 60rem;
+        padding: 0 4% 5rem;
+        background: #f2f6f7;
+        color: #152f43;
+        font: 1.05rem/1.6 system-ui;
+        overflow-wrap: anywhere;
+      }
+      header,
+      nav,
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem 1.4rem;
+        align-items: center;
+      }
+      header {
+        justify-content: space-between;
+        padding: 1.4rem 0;
+      }
+      a,
+      summary {
+        color: #075b54;
+        font-weight: 650;
+        text-underline-offset: 0.2em;
+      }
+      summary,
+      button {
+        cursor: pointer;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+      }
+      h1 {
+        font-size: clamp(2rem, 6vw, 3rem);
+        margin: 0.35em 0;
+      }
+      h2 {
+        margin-top: 0.3em;
+      }
+      .hero,
+      section {
+        padding: clamp(1rem, 4vw, 2.4rem);
+        border-radius: 1.3rem;
+        background: white;
+        border: 1px solid #cddfdf;
+        margin-bottom: 1.4rem;
+      }
+      .hero {
+        background: #10364a;
+        color: white;
+      }
+      .hero a {
+        color: #bcf5e9;
+      }
+      small {
+        font-weight: bold;
+        letter-spacing: 0.1em;
+        color: #075b54;
+      }
+      details {
+        border-top: 1px solid #cddfdf;
+        padding: 0.85rem 0;
+      }
+      details[open] summary {
+        margin-bottom: 1rem;
+      }
+      .pista,
+      fieldset {
+        padding: 1rem;
+        border: 0;
+        border-left: 0.3rem solid #087265;
+        background: #e8f6f1;
+        margin: 1rem 0;
+        min-width: 0;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        max-width: 100%;
+        padding: 0.55rem;
+        border-radius: 0.5rem;
+        border: 1px solid #536775;
+        color: inherit;
+        background: white;
+      }
+      button {
+        color: white;
+        background: #075b54;
+        border: none;
+        padding: 0.7rem 1rem;
+      }
+      button:disabled {
+        background: #536775;
+        cursor: default;
+      }
+      :focus-visible,
+      #errores:focus {
+        outline: 3px solid #163b89;
+        outline-offset: 3px;
+        box-shadow: 0 0 0 3px white;
+      }
+      .skip:not(:focus) {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+      .skip:focus {
+        display: block;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95em;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 0.45em;
+        border-bottom: 1px solid #b2c9c6;
+      }
+      thead {
+        background: #e8f6f1;
+      }
+      caption,
+      legend,
+      dt {
+        font-weight: 700;
+      }
+      dd {
+        margin: 0 0 0.6rem;
+      }
+      kbd,
+      code {
+        background: #e6eef1;
+        padding: 0.12rem 0.25rem;
+        border-radius: 0.2em;
+      }
+      #opciones {
+        display: grid;
+        gap: 0.65em;
+      }
+      #opciones button {
+        text-align: left;
+      }
+      [role="status"] {
+        font-weight: 600;
+      }
+      #errores,
+      #error {
+        color: #972134;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido principal</a>
+    <header>
+      <b>ACCESS QA</b>
+      <nav aria-label="Mi espacio">
+        <a href="index.html">Academia</a><a href="#repaso">Repaso general</a
+        ><a href="#atajos">Atajos de teclado</a>
+      </nav>
+    </header>
+    <main id="contenido" tabindex="-1">
+      <div class="hero">
+        <h1>Mis clases</h1>
+        <p>
+          Repasa lo que vimos, prueba los ejemplos y explica a desarrollo qué
+          barrera has encontrado.
+        </p>
+        <nav aria-label="Clases">
+          <a href="#uno">01 · Imágenes y NVDA</a
+          ><a href="#dos">02 · Estructura e interacción</a>
+        </nav>
+      </div>
+
+      <section id="uno">
+        <small>CLASE 01 · WCAG 1.1.1</small>
+        <h2>¿Qué cuenta una imagen?</h2>
+        <p>
+          El texto alternativo depende de para qué sirve la imagen. Si una
+          flecha señala dónde entregar la solicitud, necesitamos conocer el
+          destino. Si solo adorna el texto «Entregar solicitud», basta con
+          <code>alt=""</code>. Omitir el atributo puede hacer que se anuncie el
+          nombre del archivo.
+        </p>
+        <p>
+          Cuando una imagen es el único contenido de un botón, su nombre debe
+          explicar la acción. Para un gráfico complejo, añade un resumen y los
+          datos en texto o en una tabla cercana. Evita depender de
+          <code>longdesc</code>, ya obsoleto.
+        </p>
+        <p>
+          Un CAPTCHA visual puede impedir completar el registro. Comprueba que
+          se explica su finalidad y que hay alternativas para distintas
+          capacidades sensoriales. Prueba si realmente permiten terminar el
+          proceso.
+        </p>
+        <div class="pista">
+          <strong>Prueba con NVDA</strong>
+          <p>
+            En modo exploración pulsa G y luego Mayús + G. ¿Encuentras la
+            información necesaria? ¿Se salta la decoración? Anota lo que oyes y
+            compáralo con lo que ves.
+          </p>
+          <a href="nvda-imagenes.html?curso=1"
+            >Practicar con cinco ejemplos de imágenes</a
+          >
+        </div>
+        <button data-set="1">Repasar la clase 1</button>
+        <p>
+          <a href="https://www.w3.org/WAI/tutorials/images/"
+            >Imágenes según el W3C (en inglés)</a
+          >
+        </p>
+      </section>
+      <section id="dos">
+        <small>CLASE 02 · HTML Y NVDA</small>
+        <h2>¿Se entiende la página sin verla?</h2>
+        <p>
+          El criterio 1.3.1 pide que las relaciones que percibimos por el diseño
+          también puedan determinarse mediante código o estén disponibles en
+          texto. Piensa en un horario. Oír «9» sirve de poco si desconoces el
+          día y la semana. Al interactuar también comprobaremos los enlaces, el
+          teclado y los errores.
+        </p>
+        <h3>Prácticas guiadas</h3>
+        <p>
+          Despliega cada caso antes de explorarlo. Usa datos inventados. Compara
+          lo que ocurre con el resultado esperado y anota la diferencia para
+          desarrollo.
+        </p>
+        <details>
+          <summary>1. Encabezados · encontrar una sección</summary>
+          <p>
+            Compara estos dos textos con H y con NVDA + F7 en Encabezados.
+            Revisa también la jerarquía en HeadingsMap.
+          </p>
+          <p><strong>Inscripción de invierno</strong></p>
+          <h4>Inscripción de primavera</h4>
+          <div class="pista">
+            Solo primavera aparece como encabezado. Si ambos textos introducen
+            secciones equivalentes, pide encabezados del mismo nivel. La negrita
+            por sí sola comunica el aspecto.
+          </div>
+        </details>
+        <details>
+          <summary>2. Listas · distinguir pasos y definiciones</summary>
+          <p>
+            Recorre las listas con L y sus elementos con I. Compara «1. Completa
+            los datos. 2. Envía la solicitud» escrito en un párrafo con estos
+            pasos.
+          </p>
+          <ol>
+            <li>Completa los datos.</li>
+            <li>Envía la solicitud.</li>
+          </ol>
+          <dl>
+            <dt>Solicitud</dt>
+            <dd>Petición de una plaza.</dd>
+            <dt>Justificante</dt>
+            <dd>Documento que confirma el envío.</dd>
+          </dl>
+          <div class="pista">
+            Usa ol si importa el orden, ul para agrupar sin ordenar y dl con dt
+            y dd para términos y descripciones. Evita guiones sueltos, sangrías
+            simuladas y niveles innecesarios. Una lista dinámica de solicitudes
+            puede contener solo una.
+          </div>
+        </details>
+        <details>
+          <summary>3. Regiones · distinguir dos menús</summary>
+          <p>
+            Abre NVDA + F7 y elige Regiones. Busca los dos menús del ejemplo.
+            También puedes recorrer regiones con D.
+          </p>
+          <nav aria-label="Trámites">
+            <a href="#registro">Formulario de registro</a>
+          </nav>
+          <nav aria-label="Material de estudio">
+            <a href="#atajos">Guía de atajos</a>
+          </nav>
+          <div class="pista">
+            Busca «Trámites» y «Material de estudio». Si los menús tienen
+            funciones diferentes, dales nombres distintos mediante aria-label o
+            aria-labelledby si hay un título visible. Dos copias del mismo menú
+            pueden compartir nombre.
+          </div>
+        </details>
+        <details>
+          <summary>4. Tablas · interpretar una celda</summary>
+          <p>
+            Busca la tabla con T. Usa Ctrl + Alt + flechas para averiguar quién
+            tiene 9 plazas el segundo lunes.
+          </p>
+          <table>
+            <caption>
+              Plazas disponibles por grupo
+            </caption>
+            <thead>
+              <tr>
+                <th rowspan="2" scope="col">Grupo</th>
+                <th id="s1" colspan="2">Semana 1</th>
+                <th id="s2" colspan="2">Semana 2</th>
+              </tr>
+              <tr>
+                <th id="l1" scope="col" abbr="Lun">Lunes</th>
+                <th id="m1" scope="col">Martes</th>
+                <th id="l2" scope="col" abbr="Lun">Lunes</th>
+                <th id="m2" scope="col">Martes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th id="a" scope="row">A</th>
+                <td headers="a s1 l1">9</td>
+                <td headers="a s1 m1">6</td>
+                <td headers="a s2 l2">4</td>
+                <td headers="a s2 m2">3</td>
+              </tr>
+              <tr>
+                <th id="b" scope="row">B</th>
+                <td headers="b s1 l1">2</td>
+                <td headers="b s1 m1">1</td>
+                <td headers="b s2 l2">9</td>
+                <td headers="b s2 m2">5</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="pista">
+            Grupo B, semana 2, lunes. Para filas y columnas sencillas se usan th
+            con scope="row" o "col". Aquí headers="b s2 l2" enlaza el dato con
+            tres identificadores únicos. El atributo abbr en th ofrece una
+            versión corta. Comprueba qué anuncia tu lector.
+          </div>
+        </details>
+        <details>
+          <summary>5. Formularios · identificar una pregunta</summary>
+          <p>
+            Entra con Tab y cambia de opción con las flechas. ¿Sabes qué estás
+            eligiendo?
+          </p>
+          <fieldset>
+            <legend>Turno de clase</legend>
+            <input type="radio" name="turno" id="am" /><label for="am"
+              >Mañana</label
+            >
+            <input type="radio" name="turno" id="pm" /><label for="pm"
+              >Tarde</label
+            >
+          </fieldset>
+          <div class="pista">
+            Comprueba el grupo, la opción y su estado. Fieldset agrupa los
+            controles, legend da la pregunta y cada label identifica una
+            respuesta. Compartir name permite una sola selección.
+          </div>
+        </details>
+        <details id="registro">
+          <summary>6. Errores · entender por qué falla el correo</summary>
+          <p>
+            Prueba el campo vacío, luego «ana» y finalmente «ana@example.org».
+            Comprueba si puedes volver desde el aviso hasta el campo. Esta
+            simulación no envía datos.
+          </p>
+          <form id="formulario" novalidate>
+            <div id="errores" hidden tabindex="-1">
+              <h4>Corrige el correo</h4>
+              <a href="#correo" id="volver"></a>
+            </div>
+            <label for="correo">Correo electrónico (obligatorio)</label>
+            <p id="ayuda">
+              Ejemplo ficticio de formato válido: ana@example.org
+            </p>
+            <input
+              type="email"
+              required
+              id="correo"
+              aria-describedby="ayuda"
+              autocomplete="off"
+            />
+            <p id="error"></p>
+            <button>Comprobar correo</button>
+            <p role="status" id="confirmacion"></p>
+          </form>
+          <div class="pista">
+            «Entrada inválida» indica el estado, pero falta la causa. Comprueba
+            required, la etiqueta y el mensaje asociado mediante
+            aria-describedby. Tras el fallo, aria-invalid indica el estado y el
+            resumen enlaza con el campo. Si usas asteriscos, explica su
+            significado antes del formulario. Revisa 3.3.1, 3.3.2 y 3.3.3.
+          </div>
+        </details>
+        <details>
+          <summary>7. Enlaces · ¿leer más sobre qué?</summary>
+          <p>
+            Abre NVDA + F7, selecciona Enlaces y filtra por «Leer más». Compara
+            los nombres con el texto visible.
+          </p>
+          <p>
+            Imágenes ·
+            <a href="#uno" aria-label="Leer más acerca de imágenes">Leer más</a>
+          </p>
+          <p>
+            Atajos ·
+            <a href="#atajos" aria-label="Leer más acerca de atajos"
+              >Leer más</a
+            >
+          </p>
+          <div class="pista">
+            Si solo oyes «Leer más» repetido, revisa el contexto asociado antes
+            de declarar un fallo de 2.4.4 (A). Poder distinguirlos de forma
+            aislada corresponde a 2.4.9 (AAA). Prioriza texto visible
+            descriptivo. Conserva la etiqueta visible en el nombre accesible
+            (2.5.3), evita depender de title y avisa si se abre otra ventana.
+          </div>
+        </details>
+        <details>
+          <summary>8. Teclado · activar un botón</summary>
+          <p>
+            Llega con Tab. Activa una vez con Intro y otra con Espacio.
+            Retrocede con Mayús + Tab y observa el foco.
+          </p>
+          <button id="intento">Registrar intento</button>
+          <p id="veces" role="status">0 intentos</p>
+          <div class="pista">
+            Debe contar dos activaciones. Un span con role="button" por sí solo
+            carece de manejo de teclado. Recomienda un botón nativo. Hay una
+            barrera de 2.1.1 si la acción solo se puede hacer con ratón. Compara
+            también la reserva A y B del
+            <a href="index.html#lab">laboratorio de la Academia</a>.
+          </div>
+        </details>
+        <details>
+          <summary>9. Saltar al contenido principal</summary>
+          <p>
+            Recarga <a href="clases.html">Mis clases desde el inicio</a>. Pulsa
+            Tab, Intro y Tab. Tras saltar al contenido, ¿vuelves a pasar por el
+            menú superior?
+          </p>
+          <div class="pista">
+            El primer enlace se hace visible al recibir foco. Intro lleva al
+            contenido y el siguiente Tab llega a «01 · Imágenes y NVDA». Si se
+            desplaza la pantalla pero el foco sigue en el menú, registra el
+            recorrido. Este enlace es una forma de evitar bloques repetidos
+            (2.4.1).
+          </div>
+        </details>
+        <button data-set="2">Repasar la clase 2</button>
+        <p>
+          <a
+            href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html"
+            >Información y relaciones (W3C, en inglés)</a
+          >
+        </p>
+      </section>
+      <section id="repaso">
+        <small>PRÁCTICA LIBRE</small>
+        <h2 tabindex="-1" id="reto">Repaso general</h2>
+        <p>
+          Elige una clase o mezcla sus preguntas con las de toda la Academia.
+          Cada ronda se guarda solo mientras tengas abierta esta página. Tu
+          progreso del curso se mantiene aparte.
+        </p>
+        <label for="modo">Contenido del repaso</label>
+        <select id="modo">
+          <option value="0">Todo el curso</option>
+          <option value="1">Clase 1 · Imágenes</option>
+          <option value="2">Clase 2 · Estructura</option>
+          <option value="3">Academia · 22 lecciones</option>
+        </select>
+        <p id="paso"></p>
+        <h3 tabindex="-1" id="enunciado"></h3>
+        <div id="opciones"></div>
+        <p role="status" id="respuesta"></p>
+        <button disabled id="siguiente">Siguiente pregunta</button>
+      </section>
+      <section id="atajos">
+        <small>CONSULTA RÁPIDA</small>
+        <h2>Atajos de teclado</h2>
+        <p>
+          En NVDA, la tecla modificadora suele ser Insert y también puede
+          configurarse Bloq Mayús. Las letras sueltas se usan en modo
+          exploración con navegación de una tecla activa. Añade Mayús para
+          retroceder.
+        </p>
+        <label for="buscar">Buscar herramienta, tecla o acción</label>
+        <input type="search" id="buscar" placeholder="Ej. tablas" />
+        <p id="total" role="status"></p>
+        <div id="grupos"></div>
+        <a
+          href="https://download.nvaccess.org/releases/stable/documentation/es/userGuide.html"
+          >Consultar la guía de NVDA en español</a
+        >
+      </section>
+      <footer>
+        <a href="index.html">Volver a la Academia</a> ·
+        <a href="https://www.w3.org/WAI/WCAG22/Understanding/"
+          >WCAG 2.2 (en inglés)</a
+        >
+        ·
+        <a href="https://www.digitala11y.com/wcag-checklist/"
+          >Lista de comprobación DigitalA11y (en inglés)</a
+        >
+      </footer>
+    </main>
+    <script src="src/lecciones.js"></script>
+    <script src="src/contenido/fundamentos.js"></script>
+    <script src="src/estado.js"></script>
+    <script src="src/clases.js"></script>
+  </body>
+</html>

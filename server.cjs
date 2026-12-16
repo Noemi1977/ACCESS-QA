@@ -3,6 +3,9 @@ const fs = require("node:fs");
 const path = require("node:path");
 const routes = new Map([
   ["/", "index.html"],
+  ["/nvda-imagenes.html", "nvda-imagenes.html"],
+  ["/clases.html", "clases.html"],
+  ["/src/clases.js", "src/clases.js"],
   ["/index.html", "index.html"],
   ["/src/app.js", "src/app.js"],
   ["/src/lecciones.js", "src/lecciones.js"],
