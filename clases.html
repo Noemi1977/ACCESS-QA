@@ -167,6 +167,144 @@
       #error {
         color: #972134;
       }
+      #avance {
+        margin: 2rem 0;
+      }
+      #avance h2 {
+        margin-bottom: 0;
+      }
+      #avance p {
+        margin: 0.5rem 0 1rem;
+      }
+      .tarjetas {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+        gap: 1rem;
+      }
+      .tarjetas article {
+        min-width: 0;
+        background: white;
+        border: 1px solid #cddfdf;
+        border-radius: 1.2rem;
+        padding: 1.3rem;
+        display: flex;
+        flex-direction: column;
+      }
+      .tarjetas h3 {
+        margin: 0.8rem 0 1.3rem;
+        font-size: 1.35rem;
+      }
+      .cab,
+      .medida {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+      }
+      .estado {
+        background: #e8eef5;
+        color: #32485b;
+        border-radius: 1rem;
+        padding: 0.2rem 0.75rem;
+        font-size: 0.9rem;
+      }
+      .activa {
+        background: #fff0c8;
+        color: #714000;
+      }
+      .fin {
+        background: #d6f5e7;
+        color: #065345;
+      }
+      .medida,
+      .pendiente,
+      .tarjetas details,
+      .tarjetas .row {
+        font-size: 0.96rem;
+      }
+      .global {
+        padding: 1.1rem 1.35rem;
+        border-radius: 1.2rem;
+        background: #10364a;
+        color: white;
+        margin-bottom: 1rem;
+      }
+      #porcentaje {
+        font-size: 1.85rem;
+        color: #a5f2db;
+      }
+      #global::-webkit-progress-value {
+        background: #74e1c4;
+      }
+      #global::-moz-progress-bar {
+        background: #74e1c4;
+      }
+      #global::-webkit-progress-bar {
+        background: #456476;
+      }
+      #global {
+        display: block;
+        background: #456476;
+        margin: 0.6rem 0 0.85rem;
+        height: 0.85rem;
+      }
+      .global .cab:last-child {
+        font-size: 0.96rem;
+      }
+      #avance progress {
+        width: 100%;
+        height: 0.65rem;
+        appearance: none;
+        border: 0;
+        border-radius: 1rem;
+        overflow: hidden;
+        background: #e1e9ed;
+        margin: 0.4rem 0 0.95rem;
+        accent-color: #057368;
+      }
+      progress::-webkit-progress-bar {
+        background: #e1e9ed;
+      }
+      progress::-webkit-progress-value {
+        background: #057368;
+      }
+      progress::-moz-progress-bar {
+        background: #057368;
+      }
+      #avance .pendiente {
+        margin-top: 0;
+        flex: 1;
+      }
+      .tarjetas .row {
+        gap: 0.65rem;
+      }
+      .tarjetas ol {
+        padding-left: 1.3rem;
+      }
+      .tarjetas li {
+        margin-bottom: 0.55rem;
+      }
+      .fallos {
+        background: #e7f2ef;
+        color: #075b54;
+      }
+      .registro {
+        display: block;
+        font-weight: 650;
+        padding: 0.75rem;
+        background: #edf5fa;
+        cursor: pointer;
+      }
+      .registro input {
+        width: 1.25rem;
+        height: 1.25rem;
+        vertical-align: middle;
+        accent-color: #075b54;
+      }
+      .hecha {
+        color: #075b54;
+      }
     </style>
   </head>
   <body>
@@ -191,6 +329,45 @@
         </nav>
       </div>
 
+      <div id="avance">
+        <h2>Mi progreso</h2>
+        <p>
+          Completa la teoría y las prácticas manuales para finalizar cada clase.
+        </p>
+        <div class="global">
+          <div class="cab">
+            <label for="global"
+              ><strong>Progreso global de mis clases</strong></label
+            ><strong id="porcentaje"></strong>
+          </div>
+          <progress id="global" aria-describedby="actividades"></progress>
+          <div class="cab">
+            <span id="actividades"></span><span id="finalizadas"></span>
+          </div>
+        </div>
+        <div class="tarjetas"></div>
+        <p id="aviso" role="status"></p>
+      </div>
+      <template id="tarjeta">
+        <article>
+          <div class="cab"><small></small><strong class="estado"></strong></div>
+          <h3></h3>
+          <div class="medida"><b>Teoría</b><span></span></div>
+          <progress aria-label="Preguntas acertadas"></progress>
+          <div class="medida"><b>Prácticas manuales</b><span></span></div>
+          <progress aria-label="Prácticas realizadas"></progress>
+          <p class="pendiente"></p>
+          <details>
+            <summary>Ver preguntas y resultados</summary>
+            <p></p>
+            <ol></ol>
+          </details>
+          <div class="row">
+            <button class="seguir"></button
+            ><button class="fallos">Repetir falladas</button><a class="ir"></a>
+          </div>
+        </article>
+      </template>
       <section id="uno">
         <small>CLASE 01 · WCAG 1.1.1</small>
         <h2>¿Qué cuenta una imagen?</h2>
@@ -224,6 +401,10 @@
             >Practicar con cinco ejemplos de imágenes</a
           >
         </div>
+        <p>
+          En «Mi evidencia de QA» registra el resultado de cada práctica.
+          «Requiere revisión» queda en proceso hasta que lo compruebes de nuevo.
+        </p>
         <button data-set="1">Repasar la clase 1</button>
         <p>
           <a href="https://www.w3.org/WAI/tutorials/images/"
@@ -241,13 +422,13 @@
           día y la semana. Al interactuar también comprobaremos los enlaces, el
           teclado y los errores.
         </p>
-        <h3>Prácticas guiadas</h3>
+        <h3 id="guiadas">Prácticas guiadas</h3>
         <p>
           Despliega cada caso antes de explorarlo. Usa datos inventados. Compara
           lo que ocurre con el resultado esperado y anota la diferencia para
           desarrollo.
         </p>
-        <details>
+        <details id="pr-titulos">
           <summary>1. Encabezados · encontrar una sección</summary>
           <p>
             Compara estos dos textos con H y con NVDA + F7 en Encabezados.
@@ -261,7 +442,7 @@
             por sí sola comunica el aspecto.
           </div>
         </details>
-        <details>
+        <details id="pr-listas">
           <summary>2. Listas · distinguir pasos y definiciones</summary>
           <p>
             Recorre las listas con L y sus elementos con I. Compara «1. Completa
@@ -285,7 +466,7 @@
             puede contener solo una.
           </div>
         </details>
-        <details>
+        <details id="pr-regiones">
           <summary>3. Regiones · distinguir dos menús</summary>
           <p>
             Abre NVDA + F7 y elige Regiones. Busca los dos menús del ejemplo.
@@ -304,7 +485,7 @@
             pueden compartir nombre.
           </div>
         </details>
-        <details>
+        <details id="pr-tablas">
           <summary>4. Tablas · interpretar una celda</summary>
           <p>
             Busca la tabla con T. Usa Ctrl + Alt + flechas para averiguar quién
@@ -351,7 +532,7 @@
             versión corta. Comprueba qué anuncia tu lector.
           </div>
         </details>
-        <details>
+        <details id="pr-grupo">
           <summary>5. Formularios · identificar una pregunta</summary>
           <p>
             Entra con Tab y cambia de opción con las flechas. ¿Sabes qué estás
@@ -407,7 +588,7 @@
             significado antes del formulario. Revisa 3.3.1, 3.3.2 y 3.3.3.
           </div>
         </details>
-        <details>
+        <details id="pr-enlaces">
           <summary>7. Enlaces · ¿leer más sobre qué?</summary>
           <p>
             Abre NVDA + F7, selecciona Enlaces y filtra por «Leer más». Compara
@@ -431,7 +612,7 @@
             (2.5.3), evita depender de title y avisa si se abre otra ventana.
           </div>
         </details>
-        <details>
+        <details id="pr-teclado">
           <summary>8. Teclado · activar un botón</summary>
           <p>
             Llega con Tab. Activa una vez con Intro y otra con Espacio.
@@ -447,7 +628,7 @@
             <a href="index.html#lab">laboratorio de la Academia</a>.
           </div>
         </details>
-        <details>
+        <details id="pr-salto">
           <summary>9. Saltar al contenido principal</summary>
           <p>
             Recarga <a href="clases.html">Mis clases desde el inicio</a>. Pulsa
@@ -475,8 +656,8 @@
         <h2 tabindex="-1" id="reto">Repaso general</h2>
         <p>
           Elige una clase o mezcla sus preguntas con las de toda la Academia.
-          Cada ronda se guarda solo mientras tengas abierta esta página. Tu
-          progreso del curso se mantiene aparte.
+          Los aciertos de las clases cuentan también en el repaso general. El
+          progreso de la Academia se mantiene aparte.
         </p>
         <label for="modo">Contenido del repaso</label>
         <select id="modo">
@@ -485,6 +666,7 @@
           <option value="2">Clase 2 · Estructura</option>
           <option value="3">Academia · 22 lecciones</option>
         </select>
+        <p id="balance"></p>
         <p id="paso"></p>
         <h3 tabindex="-1" id="enunciado"></h3>
         <div id="opciones"></div>

@@ -203,9 +203,255 @@
     academia,
   ];
   bancos[0] = bancos.slice(1).flat();
+  const clave = "aq.clases.v1";
+  const casos = ["contexto", "decoracion", "accion", "datos", "captcha"];
+  function leer(key) {
+    try {
+      const obj = JSON.parse(localStorage.getItem(key));
+      if (obj && typeof obj === "object" && !Array.isArray(obj)) return obj;
+    } catch {
+      el("aviso").textContent = "No se pudo recuperar el progreso guardado.";
+    }
+    return {};
+  }
+  const estado = leer(clave);
+  function guardar() {
+    try {
+      localStorage.setItem(clave, JSON.stringify(estado));
+    } catch {
+      el("aviso").textContent =
+        "No se pudo guardar el progreso. Los cambios solo estarán disponibles mientras esta página siga abierta.";
+    }
+  }
+  const tarjetas = [],
+    ejercicios = [...document.querySelectorAll("#dos details")];
+  for (const d of ejercicios) {
+    const marca = document.createElement("label");
+    marca.className = "registro";
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.checked = estado[d.id] === true;
+    check.setAttribute(
+      "aria-label",
+      "Práctica realizada · " + d.querySelector("summary").textContent.trim(),
+    );
+    const indicador = document.createElement("span");
+    indicador.className = "hecha";
+    d.querySelector("summary").append(indicador);
+    marca.append(check, " Práctica manual realizada");
+    d.append(marca);
+    check.onchange = () => {
+      estado[d.id] = check.checked;
+      guardar();
+      actualizar();
+    };
+  }
+  function cuenta(n) {
+    const total = bancos[n].length;
+    const bien = bancos[n].filter((p) => estado[p.id] === true).length;
+    const falladas = bancos[n].filter((p) => estado[p.id] === false);
+    const pendientes = bancos[n].filter(
+      (p) => typeof estado[p.id] !== "boolean",
+    );
+    const lab = leer("aq.nvda.imagenes.v1");
+    const hechas =
+      n === 1
+        ? casos.filter((id) => lab[id]?.verdict === 1).length
+        : ejercicios.filter((d) => estado[d.id] === true).length;
+    const max = n === 1 ? casos.length : ejercicios.length;
+    const revision =
+      n === 1 ? casos.filter((id) => lab[id]?.verdict === 2).length : 0;
+    const completo = bien === total && hechas === max;
+    const iniciado = bien + falladas.length + hechas + revision > 0;
+    const nombre = completo
+      ? "Finalizado"
+      : iniciado
+        ? "En proceso"
+        : "Sin empezar";
+    const resto = max - hechas;
+    let texto = completo
+      ? "Teoría y prácticas completadas."
+      : bien === total
+        ? "Teoría superada. " +
+          (resto === 1
+            ? "Te falta 1 práctica manual."
+            : "Te faltan " + resto + " prácticas manuales.")
+        : hechas === max
+          ? "Prácticas completadas. Termina la teoría."
+          : iniciado
+            ? "Continúa con las preguntas y prácticas pendientes."
+            : "Empieza por las preguntas o las prácticas.";
+    if (revision) texto += " En revisión: " + revision + ".";
+    return {
+      total,
+      bien,
+      falladas,
+      pendientes,
+      hechas,
+      max,
+      nombre,
+      completo,
+      iniciado,
+      texto,
+    };
+  }
+  for (const n of [1, 2]) {
+    const card = el("tarjeta").content.firstElementChild.cloneNode(true);
+    tarjetas[n] = card;
+    card.querySelector("small").textContent = "CLASE 0" + n;
+    card.querySelector("h3").textContent =
+      n === 1 ? "Imágenes y NVDA" : "Estructura e interacción";
+    const a = card.querySelector(".ir");
+    a.href = n === 1 ? "nvda-imagenes.html?curso=1" : "#guiadas";
+    a.textContent = "Ir a las prácticas";
+    card.querySelector(".seguir").onclick = () => {
+      const { pendientes, falladas } = cuenta(n);
+      iniciarClase(
+        n,
+        pendientes.length
+          ? [...pendientes, ...falladas]
+          : falladas.length
+            ? falladas
+            : bancos[n],
+      );
+    };
+    card.querySelector(".fallos").onclick = () =>
+      iniciarClase(n, cuenta(n).falladas);
+    document.querySelector(".tarjetas").append(card);
+  }
+  function actualizar() {
+    for (const d of ejercicios) {
+      const done = estado[d.id] === true;
+      d.querySelector(".hecha").textContent = done
+        ? " · Realizada"
+        : " · Pendiente";
+      d.querySelector(".registro input").checked = done;
+    }
+    let realizadas = 0,
+      actividades = 0,
+      finalizadas = 0;
+    for (const n of tarjetas.keys()) {
+      if (!tarjetas[n]) continue;
+      const card = tarjetas[n],
+        q = (s) => card.querySelector(s);
+      const {
+        total,
+        bien,
+        falladas,
+        pendientes,
+        hechas,
+        max,
+        nombre,
+        completo,
+        iniciado,
+        texto,
+      } = cuenta(n);
+      realizadas += bien + hechas;
+      actividades += total + max;
+      if (completo) finalizadas++;
+      q(".estado").textContent = nombre;
+      q(".estado").className =
+        "estado " + (completo ? "fin" : iniciado ? "activa" : "");
+      q(".pendiente").textContent = texto;
+      card.querySelectorAll("progress").forEach((bar, i) => {
+        bar.max = i ? max : total;
+        bar.value = i ? hechas : bien;
+        bar.previousElementSibling.querySelector("span").textContent =
+          bar.value + " de " + bar.max;
+      });
+      q("details p").textContent =
+        bien +
+        " correctas · " +
+        falladas.length +
+        " falladas · " +
+        pendientes.length +
+        " pendientes";
+      q("ol").replaceChildren(
+        ...bancos[n].map((p) => {
+          const li = document.createElement("li"),
+            b = document.createElement("strong");
+          b.textContent =
+            estado[p.id] === true
+              ? "Correcta"
+              : estado[p.id] === false
+                ? "Fallada"
+                : "Pendiente";
+          li.append(b, " · " + p.pregunta);
+          return li;
+        }),
+      );
+      q(".seguir").textContent =
+        bien === total
+          ? "Repasar teoría"
+          : pendientes.length === total
+            ? "Empezar teoría"
+            : pendientes.length
+              ? "Continuar teoría"
+              : "Reintentar teoría";
+      q(".fallos").hidden = !falladas.length || !pendientes.length;
+      if (!pendientes.length && falladas.length)
+        q(".seguir").textContent = "Repetir falladas";
+    }
+    const barra = el("global");
+    barra.max = actividades;
+    barra.value = realizadas;
+    const porcentaje =
+      realizadas === actividades
+        ? 100
+        : Math.min(99, Math.round((100 * realizadas) / actividades));
+    el("porcentaje").textContent = porcentaje + " %";
+    el("actividades").textContent =
+      realizadas + " de " + actividades + " actividades completadas";
+    el("finalizadas").textContent =
+      finalizadas +
+      " de " +
+      tarjetas.filter(Boolean).length +
+      " clases finalizadas";
+  }
+  for (const n of [1, 2])
+    bancos[n].forEach((p, i) => {
+      p.clase = n;
+      p.id =
+        "c" +
+        n +
+        "-" +
+        (n === 1
+          ? ["icono", "adorno", "graficos", "resumen", "reto"][i]
+          : ejercicios[i].id);
+    });
+  actualizar();
+  window.addEventListener("pageshow", actualizar);
+  window.addEventListener("storage", (e) => {
+    if (e.key === "aq.nvda.imagenes.v1") actualizar();
+  });
+  function iniciarClase(n, lista) {
+    el("modo").value = String(n);
+    empezar(lista);
+    el("reto").focus();
+    el("repaso").scrollIntoView();
+  }
+  function balance(p) {
+    if (!p.clase) return "";
+    const c = cuenta(p.clase);
+    return (
+      p.origen +
+      " · " +
+      c.nombre +
+      " · Teoría " +
+      c.bien +
+      " de " +
+      c.total +
+      " · Prácticas " +
+      c.hechas +
+      " de " +
+      c.max +
+      ". " +
+      c.texto
+    );
+  }
   let ronda, pos, aciertos;
-  function empezar() {
-    ronda = [...bancos[el("modo").value]];
+  function empezar(lista) {
+    ronda = [...(lista || bancos[el("modo").value])];
     if (el("modo").value === "0") {
       for (let j = ronda.length - 1; j > 0; j--) {
         const k = Math.floor(Math.random() * (j + 1));
@@ -217,6 +463,7 @@
   }
   function mostrar() {
     const p = ronda[pos];
+    el("balance").textContent = balance(p);
     el("paso").textContent = pos + 1 + " de " + ronda.length + " · " + p.origen;
     el("enunciado").textContent = p.pregunta;
     el("respuesta").textContent = "";
@@ -231,6 +478,12 @@
         if (!el("siguiente").disabled) return;
         const ok = i === p.correcta;
         if (ok) aciertos++;
+        if (p.clase) {
+          if (estado[p.id] !== true) estado[p.id] = ok;
+          guardar();
+          actualizar();
+          el("balance").textContent = balance(p);
+        }
         for (const boton of el("opciones").children)
           boton.setAttribute("aria-disabled", "true");
         el("respuesta").textContent =
@@ -245,12 +498,13 @@
           " de " +
           (pos + 1) +
           ".";
+        if (p.clase) el("respuesta").textContent += " " + balance(p);
         el("siguiente").disabled = false;
       };
       el("opciones").append(b);
     });
   }
-  el("modo").onchange = empezar;
+  el("modo").onchange = () => empezar();
   el("siguiente").onclick = () => {
     if (++pos === ronda.length) empezar();
     else mostrar();
