@@ -1,0 +1,106 @@
+.aq-guide {
+  margin: 18px 0;
+  color: #123849;
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.aq-guide .aq-body {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  border-radius: 20px;
+  border: 1px solid #b5d7d4;
+  background: linear-gradient(115deg, #fff 55%, #e0f6f1);
+}
+.aq-guide [hidden] {
+  display: none;
+}
+.aq-guide .aq-copy {
+  flex: 1;
+  min-width: 0;
+}
+.aq-guide .aq-name {
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  color: #075b54;
+}
+.aq-guide .aq-text {
+  margin: 0.5rem 0 1rem;
+  max-width: 62ch;
+}
+.aq-guide .aq-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.aq-guide button,
+.aq-guide a {
+  font: 600 0.94rem/1.4 system-ui;
+  color: #07514d;
+  background: #e1f4ef;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid #8fc6bd;
+  border-radius: 0.75rem;
+  margin: 0;
+  width: auto;
+  max-width: 100%;
+  cursor: pointer;
+}
+.aq-guide .aq-buttons :first-child {
+  background: #075b54;
+  color: white;
+}
+.aq-guide :focus-visible {
+  outline: 3px solid #b13d0e;
+  outline-offset: 3px;
+}
+.aq-guide .aq-owl {
+  flex: none;
+  width: 168px;
+  aspect-ratio: 418/360;
+  background-size: 300% auto;
+  background-repeat: no-repeat;
+  mix-blend-mode: multiply;
+}
+@media (max-width: 700px) {
+  .aq-guide .aq-body {
+    flex-direction: column-reverse;
+    gap: 0.25rem;
+    padding: 1rem;
+  }
+  .aq-guide .aq-owl {
+    width: min(136px, 100%);
+  }
+  .aq-guide .aq-copy {
+    width: 100%;
+  }
+}
+.aq-guide .aq-owl {
+  border-radius: 24px;
+}
+.aq-guide .aq-owl[data-pose="11"] {
+  background-size: contain;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.aq-setting {
+  display: block;
+  margin-top: 0.85rem;
+  font: normal 0.9rem/1.45 system-ui;
+  color: #36505b;
+  letter-spacing: normal;
+}
+.aq-advice {
+  display: block;
+  margin: 0.5rem 0;
+  font-weight: 600;
+}
+.aq-reaction .aq-owl {
+  width: 96px;
+}
+.aq-guide[hidden] {
+  display: none;
+}

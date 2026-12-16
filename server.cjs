@@ -2,6 +2,11 @@ const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 const routes = new Map([
+  ["/src/aria.js", "src/aria.js"],
+  ["/src/aria.css", "src/aria.css"],
+  ["/src/aria/guia.png", "src/aria/guia.png"],
+  ["/src/aria/animo.png", "src/aria/animo.png"],
+  ["/src/aria/apoyo.png", "src/aria/apoyo.png"],
   ["/", "index.html"],
   ["/nvda-imagenes.html", "nvda-imagenes.html"],
   ["/clases.html", "clases.html"],
@@ -14,6 +19,7 @@ const routes = new Map([
   ["/src/styles.css", "src/styles.css"],
 ]);
 const mime = {
+  ".png": "image/png",
   ".html": "text/html",
   ".css": "text/css",
   ".js": "text/javascript",
