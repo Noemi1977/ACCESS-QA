@@ -10,6 +10,8 @@ const routes = new Map([
   ["/", "index.html"],
   ["/nvda-imagenes.html", "nvda-imagenes.html"],
   ["/clases.html", "clases.html"],
+  ["/registro-lectores.html", "registro-lectores.html"],
+  ["/src/repaso-wcag.js", "src/repaso-wcag.js"],
   ["/src/clases.js", "src/clases.js"],
   ["/index.html", "index.html"],
   ["/src/app.js", "src/app.js"],

@@ -44,6 +44,38 @@
       ["B", "Botones"],
       ["K", "Enlaces"],
     ],
+    "VoiceOver en iPhone": [
+      [
+        "Deslizar un dedo a derecha o izquierda",
+        "Elemento siguiente o anterior",
+      ],
+      ["Doble toque", "Activar el elemento seleccionado"],
+      ["Deslizar tres dedos hacia arriba", "Bajar una página"],
+      [
+        "Girar dos dedos",
+        "Configurar el rotor para navegar, por ejemplo, por encabezados",
+      ],
+    ],
+    "VoiceOver en Mac": [
+      ["Comando + F5", "Activar o desactivar VoiceOver"],
+      [
+        "VO + flechas izquierda o derecha",
+        "Recorrer elementos. VO suele ser Control + Opción.",
+      ],
+      ["VO + Espacio", "Activar el elemento"],
+    ],
+    "TalkBack en Android": [
+      [
+        "Deslizar un dedo a derecha o izquierda",
+        "Elemento siguiente o anterior",
+      ],
+      ["Doble toque", "Activar el elemento seleccionado"],
+      ["Deslizar dos dedos hacia arriba", "Bajar por el contenido"],
+      [
+        "Ambas teclas de volumen",
+        "Mantener pulsadas para activar o desactivar si configuraste el acceso directo",
+      ],
+    ],
     "Firefox en Windows": [
       [
         "Alt",

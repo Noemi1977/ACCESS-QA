@@ -36,3 +36,11 @@ Abre clases.html#tres. La chuleta es de consulta y no puntúa. En el laboratorio
 En clases.html añade una sección con un identificador estable y su enlace. En src/clases.js incorpora sus preguntas a bancos y añade la modalidad correspondiente al selector. El banco de Academia se genera desde el curso. Para otra herramienta agrega su nombre y pares de tecla y acción a guias. Actualiza los recuentos en tests/clases.spec.js.
 
 Las comprobaciones automáticas con Playwright y axe complementan el recorrido manual. Escuchar la locución real requiere NVDA en Windows.
+
+## Clase 3 · Lectores y consulta WCAG 2.2
+
+- En clases.html#lectores hay guías de NVDA, VoiceOver (iPhone y Mac) y TalkBack. En Atajos busca el nombre del lector o un gesto. Las combinaciones son orientativas y dependen de la configuración.
+- En registro-lectores.html prueba el envío vacío, el correo sin arroba y la corrección. La descarga contiene todo lo necesario para abrir la práctica localmente en un navegador con JavaScript. No se envían ni guardan los valores del formulario. Si solo se dispone de un visor de documentos en el móvil, prueba en un navegador compatible.
+- Anota seis comprobaciones por lector en Mis resultados por lector. Guarda los resultados en el mismo navegador y origen (aq.lectores.v1). No se sincronizan entre dispositivos. La actividad es opcional, sin modificar las 48 actividades ni el progreso anterior.
+- En clases.html#wcag3 filtra 29 criterios de Perceptible, 34 de Operable y 21 de Comprensible (ampliación). Los niveles son filtros exactos. Para evaluar conformidad AA hay que revisar también A, el principio 4 y los demás requisitos de conformidad. Las fichas son ejemplos de prueba, no una auditoría completa.
+- Comprueba manualmente la locución y los gestos en dispositivos reales. Playwright prueba el formulario sin servidor, los filtros y la persistencia. El análisis de axe cubre una muestra de estados.

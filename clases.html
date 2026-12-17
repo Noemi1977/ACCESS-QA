@@ -348,6 +348,33 @@
       #tres details[open] {
         padding-bottom: 1.4rem;
       }
+      #comparar label,
+      #tres .row label {
+        min-width: 0;
+        display: block;
+      }
+      #comparar label {
+        display: inline-block;
+        margin: 0.4rem;
+        max-width: 100%;
+      }
+      #comparar select,
+      #tres .row select,
+      #criterio {
+        display: block;
+      }
+      #fichas {
+        max-height: 30rem;
+        overflow: auto;
+        padding: 0 0.6rem;
+      }
+      #fichas:empty {
+        display: none;
+      }
+      #fichas details[open] {
+        background: #f2f6f7;
+        padding: 0.7rem;
+      }
     </style>
     <link rel="stylesheet" href="src/aria.css" />
   </head>
@@ -707,7 +734,9 @@
           guardado tus datos?
         </p>
         <nav aria-label="Contenido de la clase 3">
-          <a href="#guia3">Chuleta ARIA</a><a href="#practicas3">10 prácticas</a
+          <a href="#lectores">Lectores de pantalla</a
+          ><a href="#wcag3">Repaso WCAG</a><a href="#guia3">Chuleta ARIA</a
+          ><a href="#practicas3">10 prácticas</a
           ><a href="#fuentes3">Referencias</a>
         </nav>
         <div class="pista">
@@ -1032,6 +1061,164 @@
           </p>
         </details>
         <button data-set="3">Repasar la clase 3</button>
+        <h3 tabindex="-1" id="lectores">Una solicitud con tres lectores</h3>
+        <p>
+          Elige tu dispositivo. Antes de empezar, localiza cómo desactivar el
+          lector. Los gestos pueden variar con la versión y los ajustes. Usa el
+          tutorial del sistema para ensayarlos.
+        </p>
+        <details>
+          <summary>NVDA · Windows con Firefox o Chrome</summary>
+          <p>
+            Abre NVDA desde Inicio. Revisa el idioma y la velocidad de la voz.
+            NVDA suele ser Insert o Bloq Mayús. Para salir pulsa NVDA + Q y
+            confirma.
+          </p>
+          <p>
+            En modo exploración pulsa F para avanzar por campos o B para
+            localizar el botón. Pulsa Intro para editar. Si necesitas cambiar de
+            modo, usa NVDA + Espacio. Repite con Tab para contrastar el orden
+            del foco.
+          </p>
+          <a
+            href="https://download.nvaccess.org/releases/stable/documentation/es/userGuide.html"
+            >Guía de NVDA</a
+          >
+        </details>
+        <details>
+          <summary>VoiceOver · iPhone y Mac con Safari</summary>
+          <p>
+            En iPhone ve a Ajustes → Accesibilidad → VoiceOver. Configura la
+            velocidad de habla y usa el interruptor para activarlo o
+            desactivarlo. Con Siri disponible puedes pedir «Desactiva
+            VoiceOver».
+          </p>
+          <p>
+            Desliza un dedo a derecha o izquierda para recorrer los controles.
+            Toca dos veces para activar el seleccionado. Desliza tres dedos
+            hacia arriba para bajar una página. Prueba el rotor girando dos
+            dedos y elige encabezados. Desliza arriba o abajo con un dedo para
+            recorrerlos.
+          </p>
+          <p>
+            En Mac activa o desactiva con Comando + F5. Usa Control + Opción
+            como modificador VO, salvo configuración personalizada. Recorre con
+            VO + flecha derecha o izquierda y activa con VO + Espacio. Comprueba
+            el mensaje al volver al campo erróneo.
+          </p>
+          <a href="https://support.apple.com/es-es/guide/iphone/iph3e2e2281/ios"
+            >Gestos de VoiceOver en iPhone</a
+          >
+        </details>
+        <details>
+          <summary>TalkBack · Android con Chrome</summary>
+          <p>
+            En Ajustes → Accesibilidad → TalkBack revisa el tutorial y el acceso
+            directo. Activa o desactiva «Usar TalkBack». Si configuraste el
+            atajo de volumen, mantén pulsadas ambas teclas de volumen unos
+            segundos para alternar.
+          </p>
+          <p>
+            Explora arrastrando un dedo. Desliza a derecha o izquierda para
+            pasar al elemento siguiente o anterior. Toca dos veces para
+            activarlo. Desliza dos dedos hacia arriba para bajar por el
+            contenido. Tras validar, comprueba que puedes encontrar el error y
+            corregirlo.
+          </p>
+          <a
+            href="https://support.google.com/accessibility/android/answer/6151827?hl=es"
+            >Gestos de TalkBack</a
+          >
+        </details>
+        <div class="pista">
+          <h4>Práctica opcional · compara los resultados</h4>
+          <ol>
+            <li>
+              Abre el registro y envíalo vacío. Escucha el primer error. Escribe
+              «Ana» y usa «ana» como correo. Vuelve a enviar.
+            </li>
+            <li>
+              Corrige con «ana@example.org». Comprueba la confirmación y repite
+              en otro entorno. El orden de las palabras puede cambiar sin que se
+              pierda información.
+            </li>
+            <li>
+              Anota aquí los resultados de todos los dispositivos en un solo
+              navegador. Quedan guardados en este navegador y no cambian tu
+              porcentaje.
+            </li>
+          </ol>
+          <div class="row">
+            <a href="registro-lectores.html">Abrir registro de prueba</a>
+            <a href="registro-lectores.html" download="registro-lectores.html"
+              >Descargar registro para el móvil</a
+            >
+          </div>
+          <p>
+            La dirección local del ordenador solo funciona allí. Transfiere el
+            HTML descargado y ábrelo con un navegador que ejecute JavaScript
+            local. Si el visor solo muestra una vista previa, no podrás validar
+            el formulario.
+          </p>
+        </div>
+        <details>
+          <summary>Mis resultados por lector</summary>
+          <div id="comparar"></div>
+          <p id="evaluadas" role="status"></p>
+          <p id="errorLectores" role="alert"></p>
+          <p>
+            Para informar a desarrollo, indica dispositivo, navegador, versión
+            del lector, pasos, resultado esperado, anuncio real e impacto. Por
+            ejemplo, «Tras enviar un correo incorrecto, oigo “inválido”, pero
+            desconozco qué debo corregir». Repite el caso tras la solución.
+          </p>
+        </details>
+        <h3 tabindex="-1" id="wcag3">Repaso por criterio · WCAG 2.2</h3>
+        <p>
+          Principios 1 y 2, con el 3 como ampliación. Elige un nivel exacto o
+          busca por número, herramienta o problema. Cada ficha propone una
+          prueba inicial. Consulta el criterio completo y sus excepciones antes
+          de registrar un incumplimiento.
+        </p>
+        <p>
+          Cuando se indica axe, la herramienta ayuda a detectar algunos fallos.
+          Confirma los resultados con pruebas manuales. Las fichas son de
+          consulta y no puntúan.
+        </p>
+        <div class="row">
+          <label
+            >Principio<select id="principio">
+              <option value="">Todos</option>
+              <option value="1.">1 · Perceptible</option>
+              <option value="2.">2 · Operable</option>
+              <option value="3.">3 · Comprensible</option>
+            </select></label
+          >
+          <label
+            >Nivel<select id="nivel">
+              <option value="">Todos</option>
+              <option>A</option>
+              <option>AA</option>
+              <option>AAA</option>
+            </select></label
+          >
+          <label
+            >Buscar criterio<input
+              type="search"
+              id="criterio"
+              placeholder="Ej. foco o 2.2.1"
+          /></label>
+          <button id="limpiarWC">Quitar filtros</button>
+        </div>
+        <p id="recuento" role="status"></p>
+        <a href="#fuentes3">Saltar las fichas y pasar a las referencias</a>
+        <div
+          id="fichas"
+          tabindex="0"
+          role="region"
+          aria-label="Fichas de criterios"
+        ></div>
+        <a href="#wcag3">Volver a los filtros</a>
         <h3 id="fuentes3">Criterios y patrones del W3C (en inglés)</h3>
         <ul>
           <li>
@@ -1123,7 +1310,7 @@
       </section>
       <section id="atajos">
         <small>CONSULTA RÁPIDA</small>
-        <h2>Atajos de teclado</h2>
+        <h2>Atajos de teclado y gestos</h2>
         <p>
           En NVDA, la tecla modificadora suele ser Insert y también puede
           configurarse Bloq Mayús. Las letras sueltas se usan en modo
@@ -1153,6 +1340,7 @@
     <script src="src/lecciones.js"></script>
     <script src="src/contenido/fundamentos.js"></script>
     <script src="src/estado.js"></script>
+    <script src="src/repaso-wcag.js"></script>
     <script src="src/clases.js"></script>
     <script src="src/aria.js"></script>
   </body>

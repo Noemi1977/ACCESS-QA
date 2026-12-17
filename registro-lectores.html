@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Registro de prueba · ACCESS QA</title>
+    <style>
+      body {
+        font: 1.1rem/1.5 system-ui;
+        background: #f2f6f7;
+        color: #152f43;
+        margin: 0 auto;
+        max-width: 34rem;
+        padding: 1rem;
+        overflow-wrap: anywhere;
+      }
+      main {
+        background: white;
+        border-radius: 1rem;
+        padding: 1rem;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+      label {
+        display: block;
+        font-weight: bold;
+      }
+      input,
+      button {
+        box-sizing: border-box;
+        font: inherit;
+        max-width: 100%;
+        padding: 0.55rem;
+        border: 1px solid #536775;
+        border-radius: 0.5rem;
+      }
+      button {
+        color: white;
+        background: #075b54;
+        margin-top: 1rem;
+        cursor: pointer;
+      }
+      :focus {
+        outline: 3px solid #163b89;
+        outline-offset: 3px;
+      }
+      .error {
+        color: #93211f;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <strong>ACCESS QA · Clase 3</strong>
+      <h1>Registro de prueba</h1>
+      <p>
+        Usa datos ficticios. Prueba primero en blanco, después con «ana» y al
+        final con «ana@example.org». Sin envío ni almacenamiento.
+      </p>
+      <form id="registro" novalidate autocomplete="off">
+        <label for="nombre">Nombre (obligatorio)</label
+        ><input id="nombre" required />
+        <p class="error" id="errnombre"></p>
+        <label for="correo">Correo (obligatorio)</label
+        ><input id="correo" type="email" required aria-describedby="ayuda" />
+        <p id="ayuda">Ejemplo válido, ana@example.org</p>
+        <p class="error" id="errcorreo"></p>
+        <button>Completar registro</button>
+        <p role="status" id="resultado"></p>
+      </form>
+    </main>
+    <script>
+      document.getElementById("registro").onsubmit = (e) => {
+        e.preventDefault();
+        let primero;
+        for (const campo of document.querySelectorAll("input")) {
+          const nombre = campo.id === "nombre";
+          const texto = !campo.value.trim()
+            ? nombre
+              ? "Escribe tu nombre."
+              : "Escribe tu correo."
+            : campo.validity.typeMismatch
+              ? "Revisa el correo. Incluye una arroba y un dominio."
+              : "";
+          const error = document.getElementById("err" + campo.id);
+          error.textContent = texto;
+          campo.setAttribute("aria-invalid", String(!!texto));
+          const referencias = [texto && error.id, !nombre && "ayuda"].filter(
+            Boolean,
+          );
+          if (referencias.length)
+            campo.setAttribute("aria-describedby", referencias.join(" "));
+          else campo.removeAttribute("aria-describedby");
+          if (texto && !primero) primero = campo;
+        }
+        document.getElementById("resultado").textContent = primero
+          ? "Revisa los campos indicados."
+          : "Registro simulado completado.";
+        if (primero) primero.focus();
+      };
+    </script>
+  </body>
+</html>

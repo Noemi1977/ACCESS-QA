@@ -134,6 +134,7 @@
     action("¿Qué me falta?", progress);
     link("Repasar preguntas", "#repaso");
     link("Consultar atajos", "#atajos");
+    link("Comparar lectores", "#lectores");
     link("Practicar WAI-ARIA", "#practicas3");
     action("Pista para la clase 3", () =>
       say(
