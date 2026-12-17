@@ -1,6 +1,6 @@
 # Mis clases
 
-Desde la Academia abre **Mis clases**. Cada clase reúne resumen, ejemplos comprobables y preguntas con explicación. La primera enlaza con [cinco pruebas de imágenes](NVDA-IMAGENES.md). La segunda contiene nueve ejercicios desplegables. Los datos son ficticios.
+Desde la Academia abre **Mis clases**. Cada clase reúne resumen, ejemplos comprobables y preguntas con explicación. La primera enlaza con [cinco pruebas de imágenes](NVDA-IMAGENES.md). La segunda contiene nueve ejercicios desplegables. La tercera combina semántica y WAI-ARIA con diez prácticas. Los datos son ficticios.
 
 ## Cómo revisarlo como QA
 
@@ -8,18 +8,28 @@ Desde la Academia abre **Mis clases**. Cada clase reúne resumen, ejemplos compr
 2. En la segunda clase despliega cada ejercicio antes de usar las teclas rápidas. Anota navegador, versión de NVDA, pasos, resultado esperado, locución real e impacto. Compara los encabezados con HeadingsMap.
 3. En el correo comprueba el vacío, el formato incorrecto y la corrección. Revisa que el resumen devuelve el foco, el mensaje se asocia al campo y el error desaparece al validar de nuevo.
 4. Filtra los atajos por herramienta, tecla o acción. Prueba «tablas», «NVDA» y una búsqueda sin coincidencias. Borra el filtro para recuperar todos.
-5. Comprueba el repaso por clase (5 y 9 preguntas), Academia (62) y todo el curso (76 en orden aleatorio). Cada respuesta cuenta una sola vez. Cambiar de modalidad o recargar reinicia la ronda. El repaso no escribe en el almacenamiento de la Academia.
+5. Comprueba el repaso por clase (5, 9 y 10 preguntas), Academia (62) y todo el curso (86 en orden aleatorio). Cada respuesta cuenta una sola vez. Cambiar de modalidad o recargar reinicia la ronda. El repaso no escribe en el almacenamiento de la Academia.
 
 ## Progreso de las clases
 
-El porcentaje global suma los aciertos únicos y las prácticas completadas de las clases y divide por el total de ambas actividades. Las preguntas propias de la Academia quedan aparte. Con 27 de 28 se muestra 96 % y con 28 de 28, 100 %.
+El porcentaje global suma los aciertos únicos y las prácticas completadas de las clases y divide por el total de ambas actividades. Las preguntas propias de la Academia quedan aparte. Al añadir la clase 3 las dos primeras clases completas pasan a representar 28 de 48 (58 %). Con 47 de 48 se muestra 98 % y con 48 de 48, 100 %.
 
 Cada clase muestra Sin empezar, En proceso o Finalizado. El último estado requiere acertar todas sus preguntas y completar todas sus prácticas manuales. Un error posterior durante un repaso no borra un acierto. Abrir una práctica no la completa.
 
 - Las tarjetas permiten continuar con las pendientes, repetir las falladas y consultar el estado de cada pregunta. Al recargar se reinicia la ronda, pero se conservan los aciertos de clase, también los del repaso mixto.
 - En la clase 1 se consulta aq.nvda.imagenes.v1. Solo cuenta «Coincide con lo esperado». Comprueba que «Requiere revisión» mantiene la clase en proceso y que se actualiza al volver del laboratorio.
-- En la clase 2 se marca cada ejercicio tras realizarlo. Quitar una marca reabre una clase finalizada.
-- aq.clases.v1 guarda preguntas de las dos clases y las marcas de la segunda por navegador y origen. Las respuestas anteriores que solo existían en memoria no se pueden reconstruir.
+- En las clases 2 y 3 se marca cada ejercicio tras realizarlo. Quitar una marca reabre una clase finalizada.
+- aq.clases.v1 guarda preguntas de las tres clases y las marcas de la segunda y la tercera por navegador y origen. Las respuestas anteriores que solo existían en memoria no se pueden reconstruir.
+
+## Clase 3 · Prueba manual
+
+Abre clases.html#tres. La chuleta es de consulta y no puntúa. En el laboratorio registra una práctica solo después de comprobar el resultado. Una incidencia detectada también cuenta como trabajo realizado.
+
+1. En Windows, usa NVDA en Firefox y Chrome. Con NVDA + F7 compara regiones y enlaces. Verifica los nombres en español y las descripciones del correo. Comprueba también el anuncio de plazas sin mover el foco.
+2. Prueba Intro, Espacio y Escape en los diálogos. Revisa que el foco vuelve al control de apertura. En pestañas usa las flechas en modo foco y compara el foco con la selección antes y después de activar.
+3. En Firefox amplía solo texto hasta el 200 % y revisa errores y ventanas. Comprueba también el zoom de página. Restaura la configuración al terminar.
+4. Amplía la sesión simulada diez veces. El reloj está detenido y el alias se mantiene solo en el formulario. Esta simulación no comprueba el plazo real de un servidor.
+5. Registra navegador y versión, NVDA, pasos, resultado esperado, anuncio real e impacto. Repite la prueba tras la corrección.
 
 ## Ampliación
 

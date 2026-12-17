@@ -36,6 +36,7 @@
       ["L", "Listas"],
       ["I", "Elemento de lista"],
       ["D", "Regiones"],
+      ["Mayús + D", "Punto de referencia anterior"],
       ["T", "Tablas"],
       ["Ctrl + Alt + flechas", "Moverse entre celdas de una tabla"],
       ["F", "Campos de formulario"],
@@ -43,7 +44,25 @@
       ["B", "Botones"],
       ["K", "Enlaces"],
     ],
+    "Firefox en Windows": [
+      [
+        "Alt",
+        "Abre el menú. En Ver, activa Ampliar solo texto en las opciones de zoom.",
+      ],
+      [
+        "Ctrl + + / Ctrl + -",
+        "Aumentar o reducir el zoom. Revisa el texto hasta el 200 %.",
+      ],
+      [
+        "Ctrl + 0",
+        "Restaurar el zoom predeterminado. Desactiva aparte Ampliar solo texto.",
+      ],
+    ],
     "Navegador y teclado": [
+      [
+        "Flechas izquierda y derecha",
+        "Recorrer pestañas horizontales. En activación manual, confirma con Intro o Espacio.",
+      ],
       ["Tab", "Avanzar al siguiente control"],
       ["Mayús + Tab", "Retroceder al control anterior"],
       ["Intro", "Seguir un enlace o activar un botón"],
@@ -88,6 +107,177 @@
   el("buscar").oninput = filtrar;
   filtrar();
 
+  function prepararModal(id, abrir) {
+    const modal = el(id);
+    el(abrir).onclick = () => modal.showModal();
+    return modal;
+  }
+  const ayuda = prepararModal("modal3", "abrir3");
+  ayuda.querySelector("button").onclick = () => ayuda.close();
+  const sesion = prepararModal("sesion3", "caducar3");
+  let ampliaciones = 0;
+  el("cancelar3").onclick = () => sesion.close();
+  el("ampliar3").onclick = () => {
+    sesion.close();
+    el("contador3").textContent =
+      "Sesión ampliada. Total de ampliaciones: " + ++ampliaciones;
+  };
+  el("mostrar3").onclick = () => {
+    const panel = el("documentos3");
+    panel.hidden = !panel.hidden;
+    el("mostrar3").setAttribute("aria-expanded", String(!panel.hidden));
+  };
+  const tabs = [...document.querySelectorAll('#tres [role="tab"]')];
+  tabs.forEach((tab, i) => {
+    tab.onkeydown = (event) => {
+      const destino = {
+        ArrowLeft: (i + tabs.length - 1) % tabs.length,
+        ArrowRight: (i + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      }[event.key];
+      if (destino === undefined) return;
+      event.preventDefault();
+      tabs[destino].focus();
+    };
+    tab.onclick = () => {
+      for (const t of tabs) {
+        t.tabIndex = t === tab ? 0 : -1;
+        t.setAttribute("aria-selected", String(t === tab));
+        el(t.getAttribute("aria-controls")).hidden = t !== tab;
+      }
+    };
+  });
+  el("validar3").onsubmit = (event) => {
+    event.preventDefault();
+    const campo = el("email3");
+    const error = campo.validity.valueMissing
+      ? "Escribe tu correo de contacto."
+      : campo.validity.typeMismatch
+        ? "Revisa la dirección. Incluye @ y un dominio."
+        : "";
+    el("motivo3").textContent = error;
+    campo.setAttribute("aria-invalid", String(!!error));
+    campo.setAttribute(
+      "aria-describedby",
+      error ? "motivo3 formato3" : "formato3",
+    );
+    el("resultado3").textContent = error
+      ? document.activeElement === campo
+        ? error
+        : ""
+      : "Formato válido. No se ha enviado ningún dato.";
+    if (error) campo.focus();
+  };
+  let plazas = 0;
+  el("plazas3").onclick = () => {
+    plazas = plazas === 3 ? 5 : 3;
+    el("aviso3").textContent = plazas + " plazas disponibles.";
+  };
+  const clase3 = [
+    [
+      "¿Dónde buscarías el título que aparece en la pestaña del navegador?",
+      ["En el primer header", "En title dentro de head", "En nav"],
+      1,
+      "El título del documento y el encabezado visible pueden ser distintos.",
+      "titulo",
+    ],
+    [
+      "Hay dos navegaciones con funciones distintas. ¿Qué ayuda a distinguirlas en NVDA + F7?",
+      [
+        "Nombres como Principal y Trámites",
+        "Colocarlas en columnas distintas",
+        "Usar el mismo nombre en ambas",
+      ],
+      0,
+      "D permite recorrer puntos de referencia. Los nombres indican su propósito.",
+      "regiones",
+    ],
+    [
+      "NVDA anuncia Enviar, botón. Tab llega, pero ni Intro ni Espacio lo activan. ¿Qué falta?",
+      ["Otro nombre", "Un segundo tabindex", "La activación por teclado"],
+      2,
+      "El rol comunica la función. Prueba también el comportamiento y el foco visible.",
+      "teclado",
+    ],
+    [
+      "La X de una ventana en español se anuncia como Close. ¿Qué pedirías?",
+      [
+        "Ocultar el botón con aria-hidden",
+        "Dar al botón el nombre Cerrar en español",
+        "Cambiar solo el color de la X",
+      ],
+      1,
+      "Revisa el idioma de los nombres accesibles aunque no haya texto visible. Solo el adorno puede quedar oculto.",
+      "idioma",
+    ],
+    [
+      "El panel ya se ve. NVDA sigue diciendo contraído. ¿Qué reportas?",
+      [
+        "El estado anunciado no coincide con el panel",
+        "El nombre debe decir siempre expandido",
+        "El botón necesita el rol pestaña",
+      ],
+      0,
+      "Compara aria-expanded antes y después de activar el botón.",
+      "expansion",
+    ],
+    [
+      "En pestañas de activación manual, mueves el foco con una flecha. ¿Cuándo cambia la selección?",
+      [
+        "Al pasar el ratón",
+        "Al pulsar Tab para salir",
+        "Al activar la pestaña con Intro o Espacio",
+      ],
+      2,
+      "El panel visible debe corresponder a la pestaña seleccionada, que puede diferir de la enfocada.",
+      "seleccion",
+    ],
+    [
+      "El correo se anuncia como inválido. ¿Qué más necesitas para corregirlo?",
+      [
+        "El color del borde",
+        "El motivo del error asociado al campo",
+        "El identificador interno",
+      ],
+      1,
+      "aria-describedby puede vincular el mensaje al campo. Verifica también el valor y el estado después de corregir.",
+      "error",
+    ],
+    [
+      "Una búsqueda termina sin mover el foco. ¿Qué esperas oír?",
+      [
+        "El número de resultados cuando haya una pausa",
+        "Toda la página desde el inicio",
+        "Solo el nombre del navegador",
+      ],
+      0,
+      "Una región de estado puede comunicar el resultado sin interrumpir la tarea.",
+      "anuncio",
+    ],
+    [
+      "Al ampliar texto al 200 %, ¿qué investigarías como barrera?",
+      [
+        "El título ocupa dos líneas",
+        "Las tarjetas cambian de columna",
+        "El botón de continuar queda tapado e inutilizable",
+      ],
+      2,
+      "Comprueba que se mantienen el contenido y las funciones durante todo el flujo.",
+      "zoom",
+    ],
+    [
+      "Si se elige prolongar una sesión según WCAG 2.2.1, ¿qué compruebas?",
+      [
+        "Un único aviso de cinco segundos",
+        "Al menos 20 segundos para responder y al menos 10 ampliaciones sencillas",
+        "Que se cierre sin avisar",
+      ],
+      1,
+      "Cronometra el aviso real y verifica que la ampliación funciona con teclado y lector.",
+      "sesion",
+    ],
+  ];
   const clase1 = [
     [
       "¿Qué debería comunicar la imagen de un botón de descarga sin texto?",
@@ -200,6 +390,7 @@
     [],
     adaptar(clase1, "Clase 1"),
     adaptar(clase2, "Clase 2"),
+    adaptar(clase3, "Clase 3"),
     academia,
   ];
   bancos[0] = bancos.slice(1).flat();
@@ -224,7 +415,27 @@
     }
   }
   const tarjetas = [],
-    ejercicios = [...document.querySelectorAll("#dos details")];
+    clases = [
+      {
+        n: 1,
+        titulo: "Imágenes y NVDA",
+        destino: "nvda-imagenes.html?curso=1",
+        practicas: [],
+      },
+      {
+        n: 2,
+        titulo: "Estructura e interacción",
+        destino: "#guiadas",
+        practicas: [...document.querySelectorAll("#dos details")],
+      },
+      {
+        n: 3,
+        titulo: "Semántica y WAI-ARIA",
+        destino: "#practicas3",
+        practicas: [...document.querySelectorAll("#tres details[id^=aria-]")],
+      },
+    ],
+    ejercicios = clases.flatMap((c) => c.practicas);
   for (const d of ejercicios) {
     const marca = document.createElement("label");
     marca.className = "registro";
@@ -247,6 +458,7 @@
     };
   }
   function cuenta(n) {
+    const { practicas } = clases.find((c) => c.n === n);
     const total = bancos[n].length;
     const bien = bancos[n].filter((p) => estado[p.id] === true).length;
     const falladas = bancos[n].filter((p) => estado[p.id] === false);
@@ -257,8 +469,8 @@
     const hechas =
       n === 1
         ? casos.filter((id) => lab[id]?.verdict === 1).length
-        : ejercicios.filter((d) => estado[d.id] === true).length;
-    const max = n === 1 ? casos.length : ejercicios.length;
+        : practicas.filter((d) => estado[d.id] === true).length;
+    const max = n === 1 ? casos.length : practicas.length;
     const revision =
       n === 1 ? casos.filter((id) => lab[id]?.verdict === 2).length : 0;
     const completo = bien === total && hechas === max;
@@ -295,14 +507,13 @@
       texto,
     };
   }
-  for (const n of [1, 2]) {
+  for (const { n, titulo, destino } of clases) {
     const card = el("tarjeta").content.firstElementChild.cloneNode(true);
     tarjetas[n] = card;
     card.querySelector("small").textContent = "CLASE 0" + n;
-    card.querySelector("h3").textContent =
-      n === 1 ? "Imágenes y NVDA" : "Estructura e interacción";
+    card.querySelector("h3").textContent = titulo;
     const a = card.querySelector(".ir");
-    a.href = n === 1 ? "nvda-imagenes.html?curso=1" : "#guiadas";
+    a.href = destino;
     a.textContent = "Ir a las prácticas";
     card.querySelector(".seguir").onclick = () => {
       const { pendientes, falladas } = cuenta(n);
@@ -408,7 +619,7 @@
       tarjetas.filter(Boolean).length +
       " clases finalizadas";
   }
-  for (const n of [1, 2])
+  for (const { n, practicas } of clases)
     bancos[n].forEach((p, i) => {
       p.clase = n;
       p.id =
@@ -417,7 +628,9 @@
         "-" +
         (n === 1
           ? ["icono", "adorno", "graficos", "resumen", "reto"][i]
-          : ejercicios[i].id);
+          : n === 2
+            ? practicas[i].id
+            : clase3[i][4]);
     });
   actualizar();
   window.addEventListener("pageshow", actualizar);

@@ -178,7 +178,7 @@
       }
       .tarjetas {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
         gap: 1rem;
       }
       .tarjetas article {
@@ -305,6 +305,49 @@
       .hecha {
         color: #075b54;
       }
+      #tres dialog {
+        color: inherit;
+        max-width: min(26rem, 90vw);
+        border: 2px solid #075b54;
+        border-radius: 1rem;
+        padding: 1.2rem;
+      }
+      #tres dialog::backdrop {
+        background: #102f43aa;
+      }
+      #tres button {
+        margin: 0.3rem 0;
+      }
+      #tres [aria-selected="true"] {
+        text-decoration: underline 0.18em;
+        text-underline-offset: 0.25em;
+      }
+      #tres [aria-selected="false"] {
+        background: white;
+        color: #075b54;
+        border: 1px solid;
+      }
+      #tres [role="tabpanel"] {
+        padding: 1rem;
+        background: #e8f6f1;
+        margin-top: 0.5rem;
+      }
+      #tres dt {
+        font-weight: bold;
+        color: #075b54;
+      }
+      #tres dd {
+        margin: 0 0 0.7rem;
+      }
+      #tres [role="status"]:empty {
+        margin: 0;
+      }
+      #tres dialog h4 {
+        margin-top: 0;
+      }
+      #tres details[open] {
+        padding-bottom: 1.4rem;
+      }
     </style>
     <link rel="stylesheet" href="src/aria.css" />
   </head>
@@ -326,7 +369,8 @@
         </p>
         <nav aria-label="Clases">
           <a href="#uno">01 · Imágenes y NVDA</a
-          ><a href="#dos">02 · Estructura e interacción</a>
+          ><a href="#dos">02 · Estructura e interacción</a
+          ><a href="#tres">03 · Semántica y WAI-ARIA</a>
         </nav>
       </div>
 
@@ -334,6 +378,8 @@
         <h2>Mi progreso</h2>
         <p>
           Completa la teoría y las prácticas manuales para finalizar cada clase.
+          La clase 3 añade 20 actividades al total. Se conservan tus aciertos y
+          prácticas anteriores aunque baje el porcentaje.
         </p>
         <div class="global">
           <div class="cab">
@@ -652,6 +698,406 @@
           >
         </p>
       </section>
+      <section id="tres" aria-labelledby="titulo3">
+        <small>CLASE 03</small>
+        <h2 id="titulo3">Estructura semántica y WAI-ARIA</h2>
+        <p>
+          Imagina que estás completando una solicitud sin ver la pantalla. ¿Cómo
+          llegas al formulario? ¿Cómo sabes qué pestaña está activa o si se han
+          guardado tus datos?
+        </p>
+        <nav aria-label="Contenido de la clase 3">
+          <a href="#guia3">Chuleta ARIA</a><a href="#practicas3">10 prácticas</a
+          ><a href="#fuentes3">Referencias</a>
+        </nav>
+        <div class="pista">
+          <strong>Cuatro preguntas para cada control</strong>
+          <ul>
+            <li><b>Rol.</b> ¿Qué es? Por ejemplo, un cuadro de edición.</li>
+            <li><b>Nombre.</b> ¿Qué dato pide? «Correo de contacto».</li>
+            <li><b>Valor.</b> ¿Qué contiene ahora? «ana@example.org».</li>
+            <li>
+              <b>Estado.</b> ¿Es válido? ¿Está deshabilitado? Comprueba los
+              cambios antes y después de actuar.
+            </li>
+          </ul>
+          Cada control tiene sus propios estados y puede carecer de valor.
+          Compara lo que ves, lo que anuncia NVDA y lo que puedes hacer con el
+          teclado.
+        </div>
+        <h3>Cómo orientarse en una página</h3>
+        <p>
+          El navegador organiza el HTML en el DOM. A partir de esa estructura
+          expone nombres, relaciones y roles a los productos de apoyo. Un título
+          grande puede parecer un encabezado y pasar desapercibido al navegar
+          con H.
+        </p>
+        <dl>
+          <dt>head y header</dt>
+          <dd>
+            El primero contiene metadatos como el título de la pestaña. El
+            segundo introduce contenido visible. La cabecera general de la
+            página suele ser el punto de referencia <code>banner</code>.
+          </dd>
+          <dt>nav y main</dt>
+          <dd>
+            Identifican la navegación y el contenido principal. Si hay varias
+            navegaciones distintas, ponles nombres que permitan distinguirlas.
+            Busca un único contenido principal activo.
+          </dd>
+          <dt>article y section</dt>
+          <dd>
+            Un artículo tiene sentido por sí solo. Una sección agrupa un tema y,
+            con nombre accesible, puede aparecer como región.
+          </dd>
+          <dt>aside y footer</dt>
+          <dd>
+            Busca información complementaria y el pie de página. El pie general
+            suele anunciarse como información de contenido. El pie de un
+            artículo tiene alcance local.
+          </dd>
+          <dt>heading, list y listitem</dt>
+          <dd>
+            Permiten recorrer encabezados con su nivel, listas y sus elementos.
+            No necesitan recibir el foco con Tab.
+          </dd>
+        </dl>
+        <p>
+          WAI-ARIA permite comunicar semántica y cambios cuando el HTML nativo
+          resulta insuficiente. Prioriza controles nativos. Un
+          <code>div</code> con <code>role="button"</code> y
+          <code>tabindex="0"</code> puede anunciarse como botón y recibir el
+          foco, pero aún necesita programación para responder a Intro y Espacio.
+        </p>
+        <details id="guia3">
+          <summary>Chuleta ARIA · qué comprobar en cada caso</summary>
+          <dl>
+            <dt>aria-label</dt>
+            <dd>
+              Da nombre, por ejemplo «Cerrar» a una X. Puede sustituir el texto
+              del botón en el nombre accesible. Si ves «Descargar informe»,
+              comprueba que esas palabras se conservan al escucharlo.
+            </dd>
+            <dt>aria-labelledby</dt>
+            <dd>
+              Toma el nombre de otros elementos mediante sus identificadores.
+              Comprueba que existen y que el resultado tiene sentido. Una
+              referencia válida tiene prioridad sobre aria-label.
+            </dd>
+            <dt>aria-describedby</dt>
+            <dd>
+              Añade una descripción, como instrucciones de formato o el motivo
+              de un error. Mantén el nombre del campo.
+            </dd>
+            <dt>aria-hidden</dt>
+            <dd>
+              Con true oculta a los productos de apoyo el elemento y sus
+              descendientes. Útil para adornos. No impide tabular. Revisa que
+              ningún control enfocable quede oculto de esta forma.
+            </dd>
+            <dt>aria-expanded y aria-controls</dt>
+            <dd>
+              Comprueba si el botón comunica que está expandido o contraído y si
+              controla el panel indicado.
+            </dd>
+            <dt>aria-selected</dt>
+            <dd>
+              Indica la selección en controles como pestañas. Un botón de envío
+              corriente no admite este estado.
+            </dd>
+            <dt>aria-disabled</dt>
+            <dd>
+              Comunica indisponibilidad. Prueba ratón y teclado porque el
+              atributo por sí solo no bloquea la acción. En botones nativos
+              suele bastar disabled.
+            </dd>
+            <dt>aria-required y aria-invalid</dt>
+            <dd>
+              Revisa obligatoriedad e invalidez en el control. En un campo HTML
+              usa preferentemente required. Al corregirlo y validar de nuevo, el
+              error debe desaparecer.
+            </dd>
+            <dt>aria-live</dt>
+            <dd>
+              Escucha cambios sin mover el foco. Con polite el anuncio espera
+              una pausa. Reserva assertive para avisos urgentes que pueden
+              interrumpir. Con off normalmente solo se anuncian cambios si el
+              foco está dentro.
+            </dd>
+          </dl>
+        </details>
+        <h3 id="practicas3" tabindex="-1">Laboratorio · solicita una plaza</h3>
+        <p>
+          Usa datos ficticios. Primero recorre el ejemplo con teclado y después
+          con NVDA. Marca cada práctica cuando hayas comprobado el resultado,
+          incluso si encuentras una incidencia.
+        </p>
+        <details id="aria-mapa">
+          <summary>01 · Encuentra el contenido sin ratón</summary>
+          <p>
+            En modo exploración pulsa NVDA + F7 y elige Regiones. Localiza
+            «Contenido de la clase 3» y el contenido principal. Comprueba la
+            navegación con D y Mayús + D. Usa H para los títulos, L para listas
+            e I para sus elementos. ¿Puedes distinguir las distintas
+            navegaciones por su nombre?
+          </p>
+        </details>
+        <details id="aria-boton">
+          <summary>02 · Prueba un botón con icono y una ventana modal</summary>
+          <p>
+            Abre la ayuda con Intro. Busca la X con Tab. En español deberías
+            escuchar «Cerrar ayuda», en lugar de «Close» o solo «botón».
+            Ciérrala con Espacio, vuelve a abrirla y prueba Escape. Comprueba
+            que el foco vuelve al botón de apertura.
+          </p>
+          <button id="abrir3">Abrir ayuda de la solicitud</button>
+          <dialog id="modal3" aria-labelledby="ayuda3">
+            <h4 id="ayuda3">Ayuda de la solicitud</h4>
+            <p>Prepara tu correo y elige un turno.</p>
+            <button aria-label="Cerrar ayuda">
+              <span aria-hidden="true">×</span>
+            </button>
+          </dialog>
+        </details>
+        <details id="aria-nombre">
+          <summary>03 · Compara la etiqueta visible con lo que oyes</summary>
+          <p>
+            En una prueba anterior se veía «Ver requisitos» y se oía «Abre en
+            nueva ventana». ¿Cómo sabrías adónde lleva el enlace? Compara ese
+            caso con el siguiente usando NVDA + F7. Comprueba también el destino
+            real.
+          </p>
+          <a href="#requisitos3" aria-label="Ver requisitos de la solicitud"
+            >Ver requisitos</a
+          >
+          <p id="requisitos3" tabindex="-1">
+            Para la simulación basta con un correo ficticio. El enlace lleva a
+            este texto en la misma página.
+          </p>
+        </details>
+        <details id="aria-panel">
+          <summary>04 · Despliega los documentos necesarios</summary>
+          <p>
+            Activa el botón con Espacio. Compara lo que anuncia NVDA con lo que
+            ves. Pulsa Tab para llegar al enlace. Vuelve con Mayús + Tab, cierra
+            con Intro y verifica que Tab omite el enlace oculto.
+          </p>
+          <button
+            id="mostrar3"
+            aria-expanded="false"
+            aria-controls="documentos3"
+          >
+            Documentación
+          </button>
+          <div id="documentos3" hidden>
+            <p>Justificante de matrícula en PDF.</p>
+            <a href="#fuentes3">Consultar referencias de accesibilidad</a>
+          </div>
+        </details>
+        <details id="aria-tabs">
+          <summary>05 · Distingue foco y selección en pestañas</summary>
+          <p>
+            Entra con Tab. Usa las flechas izquierda y derecha en modo foco. El
+            contorno cambia de lugar y el panel se mantiene. Pulsa Intro o
+            Espacio para seleccionar. Comprueba el subrayado, el anuncio de
+            selección y el contenido del panel. Sal con Tab.
+          </p>
+          <div role="tablist" aria-label="Datos de la plaza">
+            <button
+              role="tab"
+              id="turno3"
+              aria-controls="panelTurno"
+              aria-selected="true"
+            >
+              Turno
+            </button>
+            <button
+              role="tab"
+              id="sede3"
+              aria-controls="panelSede"
+              tabindex="-1"
+              aria-selected="false"
+            >
+              Sede
+            </button>
+          </div>
+          <div
+            role="tabpanel"
+            tabindex="0"
+            id="panelTurno"
+            aria-labelledby="turno3"
+          >
+            Mañana, de 9 a 11 h.
+          </div>
+          <div
+            role="tabpanel"
+            tabindex="0"
+            id="panelSede"
+            aria-labelledby="sede3"
+            hidden
+          >
+            Aula 2, planta baja.
+          </div>
+        </details>
+        <details id="aria-form">
+          <summary>06 · Identifica y corrige un error</summary>
+          <p>
+            Prueba el campo vacío, después «ana» y por último «ana@example.org».
+            Valida cada vez. Al volver al campo escucha el nombre, la
+            obligatoriedad, el valor y el motivo del error. «Entrada inválida»
+            por sí solo deja sin explicar cómo corregirlo.
+          </p>
+          <form id="validar3" novalidate>
+            <label for="email3">Correo de contacto (obligatorio)</label>
+            <input
+              id="email3"
+              type="email"
+              required
+              aria-describedby="formato3"
+            />
+            <p id="formato3">Usa el formato nombre@example.org.</p>
+            <p id="motivo3"></p>
+            <button>Validar correo</button>
+            <p role="status" id="resultado3"></p>
+          </form>
+        </details>
+        <details id="aria-vivo">
+          <summary>07 · Escucha una actualización sin mover el foco</summary>
+          <p>
+            Pulsa dos veces, dejando una pausa entre pulsaciones. Cada cambio de
+            disponibilidad debe anunciarse sin saltar al mensaje. Si solo cambia
+            la cifra en pantalla, documenta qué información se pierde.
+          </p>
+          <button id="plazas3">Consultar plazas</button>
+          <p id="aviso3" role="status" aria-atomic="true"></p>
+        </details>
+        <details id="aria-zoom">
+          <summary>08 · Amplía solo el texto en Firefox</summary>
+          <p>
+            En Windows pulsa Alt y busca en Ver la opción de zoom «Ampliar solo
+            texto». Usa Ctrl y + por pasos hasta el 200 %. Repite el error del
+            correo y abre la ventana de ayuda. Observa si se cortan etiquetas,
+            se pisan mensajes o queda inaccesible la X. La distribución puede
+            cambiar. Restaura con Ctrl + 0 y desmarca la opción.
+          </p>
+        </details>
+        <details id="aria-tiempo">
+          <summary>09 · Amplía una sesión sin perder el trabajo</summary>
+          <p>
+            Escribe un alias ficticio y simula el aviso. Amplía la sesión con el
+            teclado y comprueba el alias y la posición del foco. Puedes
+            repetirlo diez veces. Aquí el reloj está detenido para practicar sin
+            prisas.
+          </p>
+          <label for="alias3">Alias de práctica</label>
+          <input id="alias3" autocomplete="off" />
+          <button id="caducar3">Simular aviso de caducidad</button>
+          <dialog id="sesion3" aria-labelledby="fin3" aria-describedby="plazo3">
+            <h4 id="fin3">Tu sesión va a caducar</h4>
+            <p id="plazo3">
+              Quedan 30 segundos simulados. Puedes continuar sin perder tus
+              datos.
+            </p>
+            <button id="ampliar3">Continuar sesión</button>
+            <button id="cancelar3">Volver sin ampliar</button>
+          </dialog>
+          <p id="contador3" role="status"></p>
+          <p>
+            En una aplicación real cronometra el aviso. Si la solución elegida
+            es ampliar el tiempo, se necesitan al menos 20 segundos para
+            responder con una acción sencilla y al menos 10 ampliaciones. El
+            criterio también admite desactivar o ajustar el límite de antemano y
+            contempla excepciones.
+          </p>
+        </details>
+        <details id="aria-qa">
+          <summary>10 · Compara navegadores y redacta una incidencia</summary>
+          <p>
+            Repite la práctica 04 con la misma versión de NVDA en Firefox y
+            Chrome o Edge. Anota versiones, pasos, foco, estado visible y
+            anuncio literal. Compara el significado aunque cambie el orden de
+            las palabras.
+          </p>
+          <p>
+            Ejemplo de incidencia simulada. «Activo Documentación con Intro. El
+            panel aparece y NVDA sigue anunciando contraído. Espero que
+            comunique el estado expandido para saber que ya puedo consultar el
+            justificante».
+          </p>
+          <p>
+            Adjunta una evidencia sin datos personales. Comunica el impacto a
+            desarrollo y repite los pasos tras la corrección. Un validador como
+            axe puede detectar atributos incompatibles con un rol. Escucha
+            también si el estado anunciado coincide con el panel real.
+          </p>
+        </details>
+        <button data-set="3">Repasar la clase 3</button>
+        <h3 id="fuentes3">Criterios y patrones del W3C (en inglés)</h3>
+        <ul>
+          <li>
+            <a
+              href="https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html"
+              >1.3.1 · Información y relaciones (A)</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html"
+              >1.4.4 · Cambio de tamaño del texto (AA)</a
+            >
+          </li>
+          <li>
+            <a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html"
+              >2.1.1 · Teclado (A)</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html"
+              >2.2.1 · Tiempo ajustable (A)</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html"
+              >2.4.3 · Orden del foco (A)</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html"
+              >2.4.7 · Foco visible (AA)</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html"
+              >2.5.3 · Etiqueta en el nombre (A)</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html"
+              >3.3.1 · Identificación de errores (A)</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
+              >4.1.2 · Nombre, función, valor (A)</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
+              >4.1.3 · Mensajes de estado (AA)</a
+            >
+          </li>
+        </ul>
+        <a href="https://www.w3.org/WAI/ARIA/apg/patterns/"
+          >Patrones de interacción WAI-ARIA</a
+        >
+      </section>
       <section id="repaso">
         <small>PRÁCTICA LIBRE</small>
         <h2 tabindex="-1" id="reto">Repaso general</h2>
@@ -665,7 +1111,8 @@
           <option value="0">Todo el curso</option>
           <option value="1">Clase 1 · Imágenes</option>
           <option value="2">Clase 2 · Estructura</option>
-          <option value="3">Academia · 22 lecciones</option>
+          <option value="3">Clase 3 · Semántica y WAI-ARIA</option>
+          <option value="4">Academia · 22 lecciones</option>
         </select>
         <p id="balance"></p>
         <p id="paso"></p>

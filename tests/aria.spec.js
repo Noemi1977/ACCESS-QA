@@ -12,7 +12,7 @@ test("ARIA ofrece ayuda por contexto y respeta la preferencia de ocultarla", asy
   await page.goto("/clases.html");
   await expect(owl).toBeHidden();
   await page.getByText("Mostrar a ARIA").click();
-  await expect(page.locator(".aq-text")).toContainText("0 de 28");
+  await expect(page.locator(".aq-text")).toContainText("0 de 48");
   await page.goto("/nvda-imagenes.html?curso=1");
   await page.selectOption("#pick", "datos");
   await page.getByText("Dame una pista").click();

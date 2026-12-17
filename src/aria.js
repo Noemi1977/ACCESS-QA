@@ -134,6 +134,13 @@
     action("¿Qué me falta?", progress);
     link("Repasar preguntas", "#repaso");
     link("Consultar atajos", "#atajos");
+    link("Practicar WAI-ARIA", "#practicas3");
+    action("Pista para la clase 3", () =>
+      say(
+        4,
+        "Prueba las pestañas con flechas y luego con Intro. ¿Cuándo cambia el foco y cuándo cambia el panel?",
+      ),
+    );
   } else if (lab) {
     const investigate = () =>
       say(
@@ -188,7 +195,12 @@
   );
   action("Ocultar a ARIA", () => toggle(false));
   panel.onkeydown = (e) => {
-    if (e.key === "Escape" && !body.hidden) toggle(false);
+    if (
+      e.key === "Escape" &&
+      !body.hidden &&
+      !document.querySelector("dialog[open]")
+    )
+      toggle(false);
   };
 
   // Escuchar las respuestas nuevas, sin reaccionar a resultados restaurados.
@@ -208,7 +220,9 @@
         (lab
           ? hints[by("pick").value]
           : clases
-            ? "Vamos paso a paso. Puedes repetir las preguntas falladas desde Mi progreso."
+            ? by("paso").textContent.includes("· Clase 3")
+              ? "Compara lo que ves con lo que anuncia NVDA. Revisa el rol, el nombre, el valor y el estado cuando correspondan."
+              : "Vamos paso a paso. Puedes repetir las preguntas falladas desde Mi progreso."
             : "Vuelve al ejemplo de la lección. ¿Qué intenta hacer la persona y qué se lo impide?");
       target.append(advice);
     }
