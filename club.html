@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>El misterio del botón invisible · El club de ARIA</title>
+    <link rel="stylesheet" href="src/club.css" />
+    <script defer src="src/club.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#cuento">Saltar al cuento</a>
+    <header>
+      <a href="index.html">← Academia</a>
+      <button id="ajustes" aria-controls="opciones" aria-expanded="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M2 7h5m5 0h10M2 17h10m5 0h5" />
+          <circle cx="9.5" cy="7" r="2.5" />
+          <circle cx="14.5" cy="17" r="2.5" /></svg
+        >A mi manera
+      </button>
+    </header>
+    <section id="opciones" hidden aria-labelledby="personal">
+      <h2 id="personal">A mi manera</h2>
+      <p>
+        Puedes cambiar de idea cuando quieras. Aquí no hay reloj, música ni
+        animaciones.
+      </p>
+      <div class="prefs">
+        <label
+          >Letra<select id="letra">
+            <option value="100">Normal</option>
+            <option value="125">Grande</option>
+            <option value="150">Muy grande</option>
+            <option value="200">Doble</option>
+          </select></label
+        >
+        <label
+          >Colores<select id="tema">
+            <option value="crema">Crema</option>
+            <option value="claro">Negro sobre blanco</option>
+            <option value="oscuro">Blanco sobre negro</option>
+          </select></label
+        >
+        <label
+          >Velocidad de voz<select id="ritmo">
+            <option value="0.7">Despacio</option>
+            <option value="1" selected>Normal</option>
+            <option value="1.25">Más rápida</option>
+          </select></label
+        >
+        <label
+          ><input id="espacio" type="checkbox" /> Más espacio al leer</label
+        >
+        <label><input id="simple" type="checkbox" /> Sin ilustraciones</label>
+        <label
+          ><input id="voz" type="checkbox" /> Leer al pasar de página</label
+        >
+      </div>
+      <details id="configVoces">
+        <summary>Elegir y probar las voces</summary>
+        <p>
+          Una narración tranquila, ARIA con voz cercana y Bruno con un tono más
+          juvenil. Escucha una muestra y elige las voces que prefieras.
+        </p>
+        <div id="voces"></div>
+        <p role="status" id="avisoVoz"></p>
+      </details>
+      <p id="infoVoz">
+        La voz depende del dispositivo. También puedes leer todo el cuento en
+        pantalla.
+      </p>
+      <button id="cerrar" class="principal">Volver al cuento</button>
+    </section>
+    <main id="cuento" tabindex="-1">
+      <article>
+        <div class="paisaje" aria-hidden="true">
+          <svg viewBox="0 0 1200 360" preserveAspectRatio="none">
+            <path
+              fill="#dbe4c6"
+              d="M0 126Q145 72 330 200T720 210T1200 150V360H0Z"
+            />
+            <path
+              fill="#c6d9bb"
+              d="M0 255Q240 312 525 230T985 241T1200 210V360H0Z"
+            />
+          </svg>
+        </div>
+        <div class="texto">
+          <p id="paso"></p>
+          <h1 id="titulo" tabindex="-1"></h1>
+          <div id="historia"></div>
+          <div id="pantalla"></div>
+          <p role="status" id="pista"></p>
+          <div id="reto"></div>
+          <div class="acciones">
+            <button id="sigue" class="principal">Empezar la aventura</button>
+            <button id="atras" hidden>Atrás</button>
+          </div>
+        </div>
+        <figure>
+          <svg class="arbol" viewBox="0 0 170 190" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M67 184Q83 143 57 88H68L83 116L94 78H103Q87 147 99 184Z"
+            />
+            <path
+              fill="currentColor"
+              d="M52 105C-10 112-6 42 39 42Q45 13 76 21C98-11 149 14 141 51C174 54 175 103 134 107Z"
+            />
+            <path fill="#fff9e9" d="M77 98L112 70L148 98H140V136H85V98Z" />
+            <path
+              fill="currentColor"
+              d="M76 99L112 68L150 99L144 104L112 78L81 105ZM103 99H112V108H103ZM115 99H124V108H115ZM103 111H112V120H103ZM115 111H124V120H115ZM73 132H153V139H73Z"
+            />
+          </svg>
+          <img
+            src="src/aria/club.webp"
+            width="1000"
+            height="667"
+            alt="ARIA, una búhita con lupa, y Bruno, un erizo con bufanda, investigan juntos la tecla Tab."
+          />
+        </figure>
+      </article>
+      <div class="pie">
+        <button id="escuchar">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8M19 5q7 7 0 14" /></svg
+          ><span>Escuchar</span>
+        </button>
+        <button id="pausa" hidden>Pausar</button>
+        <button id="inicio" hidden>Volver a la portada</button>
+      </div>
+      <p role="status" id="audio"></p>
+      <p id="guardado"></p>
+      <noscript
+        >Activa JavaScript para comenzar esta aventura interactiva.</noscript
+      >
+    </main>
+  </body>
+</html>
