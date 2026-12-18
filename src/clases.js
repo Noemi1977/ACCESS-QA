@@ -758,15 +758,18 @@
         q(".seguir").textContent = "Repetir falladas";
     }
     const barra = el("global");
-    const done = leer("aq.curso.v1").done;
-    const superadas = cursoQA.filter((l) => done?.[l.index] === true).length;
-    const listo = superadas === cursoQA.length && realizadas === actividades;
+    const vistas = EstadoQA.leccionesVistas(
+      cursoQA,
+      leer(EstadoQA.CURSO_KEY),
+      leer(EstadoQA.VISTAS_KEY),
+    );
+    const listo = vistas.size === cursoQA.length && realizadas === actividades;
     finalDisponible = listo;
     el("contenidoFinal").hidden = !listo;
     el("pendientesFinal").hidden = listo;
     el("preparacion").textContent =
-      "Has superado " +
-      superadas +
+      "Has visto " +
+      vistas.size +
       " de " +
       cursoQA.length +
       " lecciones y completado " +
@@ -776,7 +779,7 @@
       " actividades. " +
       (listo
         ? "¡Es el momento de evaluarte!"
-        : "Evaluación bloqueada. Para desbloquearla, supera todas las lecciones y completa la teoría y las prácticas de las cuatro clases.");
+        : "Evaluación bloqueada. Para desbloquearla, abre todas las lecciones de la Academia (sus preguntas son opcionales) y completa la teoría y las prácticas de las cuatro clases.");
     el("irFinal").textContent = listo
       ? "¡Temario completado! Haz la evaluación final"
       : "Evaluación final bloqueada · Ver requisitos";
@@ -812,7 +815,15 @@
   window.addEventListener("pageshow", actualizar);
   window.addEventListener("storage", (e) => {
     if (e.key === clave || e.key === null) estado = leer(clave);
-    if ([clave, "aq.nvda.imagenes.v1", "aq.curso.v1", null].includes(e.key))
+    if (
+      [
+        clave,
+        "aq.nvda.imagenes.v1",
+        EstadoQA.CURSO_KEY,
+        EstadoQA.VISTAS_KEY,
+        null,
+      ].includes(e.key)
+    )
       actualizar();
   });
   function iniciarClase(n, lista) {

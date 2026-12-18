@@ -220,7 +220,16 @@
     return errores;
   }
 
+  function leccionesVistas(curso, estado, visitas) {
+    return new Set(curso.filter((l) =>
+      visitas?.[l.id] === true || estado.done?.[l.index] === true ||
+      l.quiz.some((_, k) => Number.isInteger(estado.answers?.[l.id + ":" + k]))
+    ).map((l) => l.id));
+  }
+
   return {
+    VISTAS_KEY: "aq.vistas.v1",
+    leccionesVistas,
     CURSO_KEY: CURSO_KEY,
     BACKUP_KEY: BACKUP_KEY,
     VERSION: VERSION,

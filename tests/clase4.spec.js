@@ -219,3 +219,26 @@ test("Evaluación completa, pausa, cobertura del temario y nota independiente", 
   await expect(page.locator("#repetirQA")).toBeDisabled();
   await expect(page.locator("#actividades")).toContainText("63 de 63");
 });
+test("Las 22 visitas sin contestar desbloquean la evaluación con las clases completas", async ({
+  page,
+}) => {
+  await prepararClases(page, true);
+  await page.setViewportSize({ width: 390, height: 700 });
+  await page.goto("/");
+  await expect(page.locator("#vistas")).toHaveText("0 de 22 lecciones vistas");
+  await page.click("#resume");
+  await page.click("#academy");
+  await expect(page.locator("#vistas")).toHaveText("1 de 22 lecciones vistas");
+  for (let i = 1; i < 21; i++) await page.selectOption("#index", String(i));
+  await page.click("#accesoFinal");
+  await expect(page.locator("#preparacion")).toContainText(
+    "Has visto 21 de 22",
+  );
+  await expect(page.locator("#nuevoFinal")).toBeHidden();
+  await page.goto("/");
+  await page.click("#next");
+  await expect(page.locator("#vistas")).toHaveText("22 de 22 lecciones vistas");
+  await expect(page.locator("#score")).toHaveText("0 de 22 superadas");
+  await page.click("#accesoFinal");
+  await expect(page.locator("#nuevoFinal")).toBeVisible();
+});

@@ -69,7 +69,34 @@ function saveData() {
       "Guardado local no disponible. Descarga tu cuaderno antes de cerrar.";
   }
 }
+function leerVisitas() {
+  try {
+    return JSON.parse(leerClave(EstadoQA.VISTAS_KEY)) || {};
+  } catch {
+    return {};
+  }
+}
+function mostrarVisitas() {
+  const vistas = EstadoQA.leccionesVistas(curso, estado, leerVisitas());
+  el("vistas").textContent = vistas.size + " de " + curso.length + " lecciones vistas";
+  curso.forEach((l, j) => {
+    el("index").options[j].textContent =
+      (done[j] ? "✓ " : "") + (j + 1) + ". " + l.titulo +
+      (vistas.has(l.id) && !done[j] ? " · Vista" : "");
+  });
+}
+function marcarVista() {
+  const visitas = leerVisitas();
+  if (visitas[curso[i].id] === true) return;
+  try {
+    localStorage.setItem(EstadoQA.VISTAS_KEY, JSON.stringify({ ...visitas, [curso[i].id]: true }));
+    mostrarVisitas();
+  } catch {
+    el("vistas").textContent = "No se pudo guardar la visita en este navegador.";
+  }
+}
 function report() {
+  mostrarVisitas();
   const n = Object.keys(done).length;
   dashboard(n);
   el("score").textContent = n + " de " + curso.length + " superadas";
@@ -77,8 +104,6 @@ function report() {
   el("bar").value = n;
   el("list").textContent = "";
   curso.forEach((l, j) => {
-    el("index").options[j].textContent =
-      (done[j] ? "✓ " : "") + (j + 1) + ". " + l.titulo;
     const p = document.createElement("p");
     p.style.whiteSpace = "pre-wrap";
     p.style.overflowWrap = "anywhere";
@@ -253,7 +278,7 @@ function renderRefs(leccion) {
   });
 }
 
-function draw(move) {
+function draw(move, visita = true) {
   stopVoice();
   const l = curso[i];
   el("index").selectedIndex = i;
@@ -273,6 +298,7 @@ function draw(move) {
   el("note").value = notes[i] || "";
   el("lab").open = false;
   el("book").open = false;
+  if (visita) marcarVista();
   report();
   saveData();
   if (move) {
@@ -378,6 +404,7 @@ el("guide").onclick = (e) => {
   el("filter").focus();
 };
 el("academy").onclick = (e) => {
+  marcarVista();
   e.preventDefault();
   el("library").open = false;
   el("heading").focus();
@@ -391,6 +418,7 @@ function stopVoice() {
 }
 el("stop").onclick = stopVoice;
 el("speak").onclick = () => {
+  marcarVista();
   stopVoice();
   if (!window.speechSynthesis) {
     el("voice").textContent = "Este navegador no dispone de lectura de voz.";
@@ -525,4 +553,14 @@ el("resume").onclick = () => {
   el("academy").click();
 };
 searchLessons();
-draw(false);
+draw(false, false);
+el("quiz").addEventListener("click", marcarVista);
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) marcarVista();
+  }).observe(el("theory"));
+}
+window.addEventListener("pageshow", mostrarVisitas);
+window.addEventListener("storage", (e) => {
+  if (e.key === EstadoQA.VISTAS_KEY) mostrarVisitas();
+});
