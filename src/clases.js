@@ -70,6 +70,10 @@
         "Elemento siguiente o anterior",
       ],
       ["Doble toque", "Activar el elemento seleccionado"],
+      [
+        "Arriba y luego abajo con un dedo",
+        "Cambiar el control de lectura de TalkBack",
+      ],
       ["Deslizar dos dedos hacia arriba", "Bajar por el contenido"],
       [
         "Ambas teclas de volumen",
@@ -407,6 +411,110 @@
       "El foco debe continuar después del bloque omitido.",
     ],
   ];
+  const clase4 = [
+    [
+      "Una página está en español y Chrome ofrece traducirla. ¿Cómo lo investigas?",
+      [
+        "Registro un fallo automáticamente",
+        "Comparo el idioma real con el lang de html",
+        "Desactivo las traducciones",
+      ],
+      1,
+      "El aviso depende de las preferencias. Comprueba el idioma principal según 3.1.1 (A).",
+      "lang",
+    ],
+    [
+      "¿Cómo se identifica una frase completa en inglés dentro de un texto en español?",
+      [
+        "Con lang en el fragmento",
+        "Con texto en cursiva",
+        "Cambiando el idioma de toda la página",
+      ],
+      0,
+      "3.1.2 (AA) permite que el lector adapte la pronunciación de ese fragmento.",
+      "partes",
+    ],
+    [
+      "¿Qué información revisas al abrir un desplegable?",
+      [
+        "Únicamente su color",
+        "Solo el nombre",
+        "Nombre, rol y cambios de estado o valor aplicables",
+      ],
+      2,
+      "4.1.2 (A) requiere que las ayudas técnicas puedan obtener esa información.",
+      "rol",
+    ],
+    [
+      "El foco queda en Guardar y aparece un mensaje de éxito. ¿Qué compruebas?",
+      [
+        "Que el foco salte al principio",
+        "Que el lector comunique el resultado sin mover el foco",
+        "Que la pantalla se recargue",
+      ],
+      1,
+      "El mensaje de estado debe poder anunciarse sin recibir el foco según 4.1.3 (AA).",
+      "estado",
+    ],
+    [
+      "¿Para qué se desactiva el reconocimiento automático durante una prueba con VoiceOver?",
+      [
+        "Para detectar información que la página no proporciona",
+        "Para aumentar el contraste",
+        "Es un requisito obligatorio de WCAG",
+      ],
+      0,
+      "El reconocimiento puede suplir información ausente. Compara los ajustes y documenta el entorno.",
+      "ayudas",
+    ],
+    [
+      "¿Qué contraste mínimo exige el nivel AA para texto normal?",
+      ["2:1", "3:1", "4,5:1"],
+      2,
+      "1.4.3 fija 4,5:1 para texto normal y 3:1 para texto grande. No redondees al alza.",
+      "contraste",
+    ],
+    [
+      "¿Cómo recorres encabezados con VoiceOver en iPhone?",
+      [
+        "Pulsando H en la pantalla",
+        "Eligiendo encabezados en el rotor y deslizando arriba o abajo",
+        "Haciendo doble toque en cada párrafo",
+      ],
+      1,
+      "Gira dos dedos para elegir la categoría del rotor y usa un dedo para recorrerla.",
+      "rotor",
+    ],
+    [
+      "¿Qué verificas en las imágenes informativas?",
+      [
+        "Que su alternativa transmita la información en contexto",
+        "Que todas tengan el mismo texto alternativo",
+        "Que solo puedan verse con ratón",
+      ],
+      0,
+      "En 1.1.1 (A) importa la información equivalente. Para un cartel de horarios incluye las horas, no solo la palabra cartel.",
+      "imagenes",
+    ],
+    [
+      "¿Cómo activas el botón seleccionado con los gestos habituales de TalkBack?",
+      ["Un toque para desplazar la página", "Girar dos dedos", "Doble toque"],
+      2,
+      "Explorar y activar son acciones diferentes. Desliza a la derecha para avanzar y toca dos veces para activar.",
+      "talkback",
+    ],
+    [
+      "Un error solo ocurre en el móvil. ¿Qué envías a desarrollo?",
+      [
+        "Una captura sin pasos",
+        "Entorno, pasos, resultados, impacto, evidencia y criterio justificado",
+        "La conclusión de que el lector está roto",
+      ],
+      1,
+      "Registra las versiones y la comparación. Repite el mismo flujo tras la corrección.",
+      "incidencia",
+    ],
+  ];
   const adaptar = (items, origen) =>
     items.map(([pregunta, opciones, correcta, explicacion]) => ({
       pregunta,
@@ -423,6 +531,7 @@
     adaptar(clase1, "Clase 1"),
     adaptar(clase2, "Clase 2"),
     adaptar(clase3, "Clase 3"),
+    adaptar(clase4, "Clase 4"),
     academia,
   ];
   bancos[0] = bancos.slice(1).flat();
@@ -465,6 +574,12 @@
         titulo: "Semántica y WAI-ARIA",
         destino: "#practicas3",
         practicas: [...document.querySelectorAll("#tres details[id^=aria-]")],
+      },
+      {
+        n: 4,
+        titulo: "WCAG y móvil",
+        destino: "#practicas4",
+        practicas: [...document.querySelectorAll("#cuatro details[id^=mov-]")],
       },
     ],
     ejercicios = clases.flatMap((c) => c.practicas);
@@ -662,7 +777,7 @@
           ? ["icono", "adorno", "graficos", "resumen", "reto"][i]
           : n === 2
             ? practicas[i].id
-            : clase3[i][4]);
+            : (n === 3 ? clase3 : clase4)[i][4]);
     });
   actualizar();
   window.addEventListener("pageshow", actualizar);
@@ -695,14 +810,16 @@
     );
   }
   let ronda, pos, aciertos;
+  function mezclar(lista) {
+    for (let j = lista.length - 1; j > 0; j--) {
+      const k = Math.floor(Math.random() * (j + 1));
+      [lista[j], lista[k]] = [lista[k], lista[j]];
+    }
+    return lista;
+  }
   function empezar(lista) {
     ronda = [...(lista || bancos[el("modo").value])];
-    if (el("modo").value === "0") {
-      for (let j = ronda.length - 1; j > 0; j--) {
-        const k = Math.floor(Math.random() * (j + 1));
-        [ronda[j], ronda[k]] = [ronda[k], ronda[j]];
-      }
-    }
+    if (el("modo").value === "0") mezclar(ronda);
     pos = aciertos = 0;
     mostrar();
   }
@@ -762,5 +879,135 @@
       el("reto").focus();
       el("repaso").scrollIntoView();
     };
+  function guardarExtra(key, datos) {
+    try {
+      localStorage.setItem(key, JSON.stringify(datos));
+    } catch {
+      el("aviso4").textContent =
+        "No se pudieron guardar los cambios en este navegador.";
+    }
+  }
+  const informe = el("informe4"),
+    claveInforme = "aq.informe4.v1";
+  const borrador = leer(claveInforme);
+  for (const campo of informe.elements)
+    if (campo.name) campo.value = borrador[campo.name] || "";
+  informe.oninput = () =>
+    guardarExtra(claveInforme, Object.fromEntries(new FormData(informe)));
+  informe.onsubmit = (e) => {
+    e.preventDefault();
+    const texto = Array.from(
+      new FormData(informe),
+      ([k, v]) => k + "\n" + v,
+    ).join("\n\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(
+      new Blob([texto], { type: "text/plain;charset=utf-8" }),
+    );
+    a.download = "incidencia-clase-4.txt";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  let consultas = 0;
+  el("consulta4").onclick = () =>
+    (el("plazas4").textContent =
+      ++consultas % 2 ? "Dos plazas disponibles." : "Una plaza disponible.");
+
+  const claveFinal = "aq.simulacro.v1",
+    final = leer(claveFinal);
+  const examen = el("examen4"),
+    nota = el("nota4");
+  const todas = clases.flatMap(({ n }) => bancos[n]);
+  function fallos() {
+    return todas.filter((p) => final[p.id] === false);
+  }
+  function menuFinal() {
+    const total = fallos().length;
+    el("repetir4").disabled = !total;
+    el("repetir4").textContent = "Repasar fallos (" + total + ")";
+  }
+  function simular(lista) {
+    nota.replaceChildren();
+    el("inicio4").hidden = true;
+    examen.hidden = false;
+    examen.replaceChildren();
+    let indice = 0;
+    const respuestas = [];
+    function preguntar() {
+      const p = lista[indice];
+      const grupo = document.createElement("fieldset");
+      const pregunta = document.createElement("legend");
+      pregunta.textContent =
+        indice +
+        1 +
+        " de " +
+        lista.length +
+        " · " +
+        p.origen +
+        " · " +
+        p.pregunta;
+      grupo.append(pregunta);
+      p.opciones.forEach((opcion, i) => {
+        const label = document.createElement("label"),
+          radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "opcion";
+        radio.value = i;
+        radio.required = true;
+        label.append(radio, " " + opcion);
+        grupo.append(label);
+      });
+      const boton = document.createElement("button");
+      boton.textContent =
+        indice + 1 === lista.length ? "Ver resultados" : "Continuar";
+      examen.replaceChildren(grupo, boton);
+      grupo.querySelector("input").focus();
+    }
+    examen.onsubmit = (e) => {
+      e.preventDefault();
+      respuestas.push(Number(new FormData(examen).get("opcion")));
+      if (++indice < lista.length) return preguntar();
+      const titulo = document.createElement("h3");
+      nota.append(titulo);
+      let puntos = 0;
+      lista.forEach((p, i) => {
+        const bien = respuestas[i] === p.correcta;
+        final[p.id] = bien;
+        if (bien) puntos++;
+        const d = document.createElement("details"),
+          s = document.createElement("summary"),
+          exp = document.createElement("p");
+        s.textContent = (bien ? "Acierto" : "Revisar") + " · " + p.pregunta;
+        exp.textContent =
+          "Elegiste «" +
+          p.opciones[respuestas[i]] +
+          "». Respuesta correcta: " +
+          p.opciones[p.correcta] +
+          ". " +
+          p.explicacion;
+        d.append(s, exp);
+        d.open = !bien;
+        nota.append(d);
+      });
+      guardarExtra(claveFinal, final);
+      titulo.textContent =
+        puntos +
+        " de " +
+        lista.length +
+        " aciertos · " +
+        Math.round((100 * puntos) / lista.length) +
+        " %";
+      examen.hidden = true;
+      el("inicio4").hidden = false;
+      menuFinal();
+      titulo.tabIndex = -1;
+      titulo.focus();
+    };
+    preguntar();
+  }
+  el("nuevo4").onclick = () =>
+    simular(clases.flatMap(({ n }) => mezclar([...bancos[n]]).slice(0, 3)));
+  el("repetir4").onclick = () => simular(fallos());
+  menuFinal();
   empezar();
 })();

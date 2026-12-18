@@ -5,7 +5,7 @@ test("WCAG por principio, nivel exacto y búsqueda combinada", async ({
 }) => {
   await page.goto("/clases.html#wcag3");
   const fichas = page.locator("#fichas details");
-  await expect(fichas).toHaveCount(84);
+  await expect(fichas).toHaveCount(86);
   for (const [id, n] of [
     ["1.", 29],
     ["2.", 34],
@@ -19,7 +19,7 @@ test("WCAG por principio, nivel exacto y búsqueda combinada", async ({
   await expect(fichas).toHaveCount(1);
   await expect(fichas.locator("summary")).toContainText("3.3.8");
   await page.fill("#criterio", "2.2.1");
-  await expect(page.locator("#recuento")).toContainText("0 de 84");
+  await expect(page.locator("#recuento")).toContainText("0 de 86");
   await page.click("#limpiarWC");
   await page.fill("#criterio", "2.2.1");
   await fichas.locator("summary").click();
@@ -42,7 +42,7 @@ test("Resultados independientes por lector, persistencia y atajos", async ({
   await expect(grupo.getByLabel("TalkBack")).toHaveValue("Revisar");
   await expect(grupo.getByLabel("NVDA")).toHaveValue("Correcto");
   await expect(grupo.getByLabel("VoiceOver")).toHaveValue("Sin probar");
-  await expect(page.locator("#actividades")).toContainText("0 de 48");
+  await expect(page.locator("#actividades")).toContainText("0 de 63");
   for (const lector of ["VoiceOver", "TalkBack"]) {
     await page.fill("#buscar", lector);
     await expect(page.locator("#grupos")).toContainText("Doble toque");

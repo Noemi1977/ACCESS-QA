@@ -1,6 +1,7 @@
 const { test, expect } = require("@playwright/test");
 const Axe = require("@axe-core/playwright").default;
 test("Clases, regreso, atajos y repaso independiente", async ({ page }) => {
+  test.slow(); // Recorre las 96 preguntas y comprueba la explicación de cada una.
   await page.goto("/");
   const original = await page.evaluate(() =>
     localStorage.getItem("aq.curso.v1"),
@@ -8,15 +9,16 @@ test("Clases, regreso, atajos y repaso independiente", async ({ page }) => {
   await page.getByText("Mis clases").click();
   await page.locator("#uno a").first().click();
   await page.click("#classes");
-  await expect(page.locator("#paso")).toContainText("1 de 86");
+  await expect(page.locator("#paso")).toContainText("1 de 96");
   for (const [modo, total] of [
     [1, 5],
     [2, 9],
     [3, 10],
-    [4, 62],
+    [4, 10],
+    [5, 62],
   ]) {
-    if (modo < 4) await page.click('[data-set="' + modo + '"]');
-    else await page.selectOption("#modo", "4");
+    if (modo < 5) await page.click('[data-set="' + modo + '"]');
+    else await page.selectOption("#modo", "5");
     for (let i = 1; i <= total; i++) {
       await expect(page.locator("#paso")).toContainText(i + " de " + total);
       await page.locator("#opciones button").first().click();
@@ -59,6 +61,7 @@ test("Salto, errores vinculados y activación por teclado", async ({ page }) => 
   await expect(page.locator("#veces")).toHaveText("2 intentos");
 });
 test("Clases desplegadas a 320 px con axe", async ({ page }, info) => {
+  test.slow(); // Abre todas las fichas y revisa la página completa con axe.
   await page.setViewportSize({ width: 320, height: 740 });
   await page.goto("/clases.html");
   for (const s of await page.locator("summary").all()) await s.click();
@@ -171,6 +174,22 @@ test("El progreso global cuenta cada actividad una vez y reserva el 100 % para e
     document
       .querySelectorAll("#tres details[id^=aria-]")
       .forEach((d) => (datos[d.id] = true));
+    for (const id of [
+      "lang",
+      "partes",
+      "rol",
+      "estado",
+      "ayudas",
+      "contraste",
+      "rotor",
+      "imagenes",
+      "talkback",
+      "incidencia",
+    ])
+      datos["c4-" + id] = true;
+    document
+      .querySelectorAll("#cuatro details[id]")
+      .forEach((d) => (datos[d.id] = true));
     localStorage.setItem("aq.clases.v1", JSON.stringify(datos));
     localStorage.setItem(
       "aq.nvda.imagenes.v1",
@@ -186,12 +205,12 @@ test("El progreso global cuenta cada actividad una vez y reserva el 100 % para e
   });
   await page.reload();
   await expect(porcentaje).toHaveText("98 %");
-  await expect(page.locator("#actividades")).toContainText("47 de 48");
-  await expect(page.locator("#finalizadas")).toContainText("2 de 3");
+  await expect(page.locator("#actividades")).toContainText("62 de 63");
+  await expect(page.locator("#finalizadas")).toContainText("3 de 4");
   await page.click("#pr-salto summary");
   await page.check("#pr-salto input");
   await expect(porcentaje).toHaveText("100 %");
-  await expect(page.locator("#finalizadas")).toContainText("3 de 3");
+  await expect(page.locator("#finalizadas")).toContainText("4 de 4");
   await page.reload();
   await expect(porcentaje).toHaveText("100 %");
   await page.click("#pr-salto summary");

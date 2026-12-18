@@ -135,6 +135,8 @@
     link("Repasar preguntas", "#repaso");
     link("Consultar atajos", "#atajos");
     link("Comparar lectores", "#lectores");
+    link("Resolver mi caso de la clase 4", "#mov-caso");
+    link("Simulacro final", "#simulacro");
     link("Practicar WAI-ARIA", "#practicas3");
     action("Pista para la clase 3", () =>
       say(

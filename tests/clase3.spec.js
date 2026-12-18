@@ -17,7 +17,7 @@ test("La clase 3 conserva los resultados anteriores y distingue teoría de prác
   );
   await page.reload();
   const card = page.locator(".tarjetas article").nth(2);
-  await expect(page.locator("#actividades")).toContainText("3 de 48");
+  await expect(page.locator("#actividades")).toContainText("3 de 63");
   await card.locator(".seguir").click();
   for (const [i, k] of [1, 0, 2, 1, 0, 2, 1, 0, 2, 1].entries()) {
     if (i) await page.click("#siguiente");
@@ -35,7 +35,7 @@ test("La clase 3 conserva los resultados anteriores y distingue teoría de prác
   }
   await page.reload();
   await expect(card.locator(".estado")).toHaveText("Finalizado");
-  await expect(page.locator("#actividades")).toContainText("23 de 48");
+  await expect(page.locator("#actividades")).toContainText("23 de 63");
   await expect(page.locator("#dos .registro input:checked")).toHaveCount(1);
   await page.click("#aria-qa summary");
   await page.uncheck("#aria-qa .registro input");

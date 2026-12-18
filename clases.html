@@ -375,6 +375,28 @@
         background: #f2f6f7;
         padding: 0.7rem;
       }
+      #informe4 input,
+      #informe4 textarea {
+        display: block;
+        width: 100%;
+        font: inherit;
+        margin-bottom: 1rem;
+        border: 1px solid #536775;
+        padding: 0.6rem;
+        border-radius: 0.5rem;
+      }
+      #cuatro dd {
+        margin: 0 0 1rem;
+      }
+      #examen4 label,
+      #fichas select {
+        display: block;
+        margin: 0.6rem 0;
+      }
+      #examen4 legend {
+        font-weight: bold;
+        max-width: 100%;
+      }
     </style>
     <link rel="stylesheet" href="src/aria.css" />
   </head>
@@ -397,7 +419,8 @@
         <nav aria-label="Clases">
           <a href="#uno">01 · Imágenes y NVDA</a
           ><a href="#dos">02 · Estructura e interacción</a
-          ><a href="#tres">03 · Semántica y WAI-ARIA</a>
+          ><a href="#tres">03 · Semántica y WAI-ARIA</a
+          ><a href="#cuatro">04 · WCAG y móvil</a>
         </nav>
       </div>
 
@@ -405,7 +428,7 @@
         <h2>Mi progreso</h2>
         <p>
           Completa la teoría y las prácticas manuales para finalizar cada clase.
-          La clase 3 añade 20 actividades al total. Se conservan tus aciertos y
+          La clase 4 añade 15 actividades al total. Se conservan tus aciertos y
           prácticas anteriores aunque baje el porcentaje.
         </p>
         <div class="global">
@@ -1175,16 +1198,20 @@
         </details>
         <h3 tabindex="-1" id="wcag3">Repaso por criterio · WCAG 2.2</h3>
         <p>
-          Principios 1 y 2, con el 3 como ampliación. Elige un nivel exacto o
-          busca por número, herramienta o problema. Cada ficha propone una
-          prueba inicial. Consulta el criterio completo y sus excepciones antes
-          de registrar un incumplimiento.
+          Los cuatro principios de WCAG 2.2. Elige un nivel exacto o busca por
+          número, herramienta o problema. Cada ficha propone una prueba inicial.
+          Consulta el criterio completo y sus excepciones antes de registrar un
+          incumplimiento.
         </p>
         <p>
           Cuando se indica axe, la herramienta ayuda a detectar algunos fallos.
           Confirma los resultados con pruebas manuales. Las fichas son de
-          consulta y no puntúan.
+          consulta y no puntúan. Registra aquí una auditoría de práctica en este
+          navegador. Para evaluar AA revisa tanto A como AA. Los resultados son
+          orientativos y no certifican conformidad.
         </p>
+        <p id="auditoria" role="status"></p>
+        <p><a href="#cuatro">Volver a la clase 4</a></p>
         <div class="row">
           <label
             >Principio<select id="principio">
@@ -1192,6 +1219,7 @@
               <option value="1.">1 · Perceptible</option>
               <option value="2.">2 · Operable</option>
               <option value="3.">3 · Comprensible</option>
+              <option value="4.">4 · Robusto</option>
             </select></label
           >
           <label
@@ -1285,6 +1313,240 @@
           >Patrones de interacción WAI-ARIA</a
         >
       </section>
+      <section id="cuatro" aria-labelledby="titulo4">
+        <small>CLASE 04 · CIERRE DEL CURSO</small>
+        <h2 id="titulo4">WCAG y lectores de pantalla en el móvil</h2>
+        <p>
+          ¿Puedes enviar la misma solicitud desde el ordenador y desde el móvil?
+          Hoy vamos a localizar una barrera, comprobar a quién afecta y
+          explicársela al equipo de desarrollo.
+        </p>
+        <nav aria-label="Contenido de la clase 4">
+          <a href="#practicas4">Laboratorio</a
+          ><a href="#wcag3">Lista de comprobación WCAG</a
+          ><a href="#simulacro">Simulacro final</a>
+        </nav>
+        <h3>Cuatro preguntas para revisar una solicitud</h3>
+        <ol>
+          <li>
+            <strong>Perceptible.</strong> ¿Recibo toda la información? Una
+            imagen con el horario necesita una alternativa que comunique las
+            horas. El texto normal requiere un contraste mínimo de 4,5:1 en AA y
+            el grande, 3:1.
+          </li>
+          <li>
+            <strong>Operable.</strong> ¿Puedo avanzar, corregir y enviar con
+            teclado o gestos? Revisa el orden, la visibilidad del foco y los
+            límites de tiempo.
+          </li>
+          <li>
+            <strong>Comprensible.</strong> ¿Se pronuncia bien el idioma y sé
+            corregir los errores? Comprueba las etiquetas, las instrucciones y
+            que cambiar de campo no envíe el formulario por sorpresa.
+          </li>
+          <li>
+            <strong>Robusto.</strong> ¿El lector reconoce cada control y
+            comunica los cambios? Revisa nombre, rol, valor y estado cuando
+            corresponda (4.1.2, A). Comprueba que se anuncie el resultado de
+            guardar sin mover el foco (4.1.3, AA).
+          </li>
+        </ol>
+        <div class="pista">
+          <strong>Un ejemplo cotidiano.</strong> Al reservar una excursión ves
+          «Quedan dos plazas». Si el lector guarda silencio tras actualizar la
+          disponibilidad, podrías perder la oportunidad de apuntarte. Repite la
+          acción y anota dónde quedó el foco y qué se anunció.
+        </div>
+        <h3>La misma tarea con tres lectores</h3>
+        <p>
+          Los gestos pueden variar con el dispositivo y la configuración.
+          Practica primero cómo salir del lector y consulta los
+          <a href="#atajos">atajos y gestos</a>.
+        </p>
+        <dl>
+          <dt><strong>NVDA · Windows</strong></dt>
+          <dd>
+            Tab recorre controles. En modo exploración, H salta entre
+            encabezados y B entre botones. Activa un botón con Intro o Espacio.
+          </dd>
+          <dt><strong>VoiceOver · iPhone</strong></dt>
+          <dd>
+            Desliza un dedo a derecha o izquierda para avanzar o volver y toca
+            dos veces para activar. Gira dos dedos como si movieras un dial.
+            Elige «Encabezados» en el rotor y desliza un dedo abajo o arriba.
+          </dd>
+          <dt><strong>TalkBack · Android</strong></dt>
+          <dd>
+            Avanza y activa igual que en iPhone. Para cambiar el control de
+            lectura desliza un dedo arriba y luego abajo en un solo gesto. Elige
+            encabezados y desliza abajo o arriba para recorrerlos.
+          </dd>
+        </dl>
+        <p>
+          En clase se activó el panel de subtítulos de VoiceOver para ver lo
+          anunciado. Para comprobar qué aporta la propia página, anota los
+          ajustes y prueba sin reconocimiento automático de pantalla, imágenes
+          ni texto si puedes hacerlo con seguridad. Estas ayudas pueden
+          completar información ausente. Restaura tus preferencias al terminar.
+          Es una técnica de prueba opcional.
+        </p>
+        <a href="https://support.apple.com/es-es/111796">Rotor de VoiceOver</a>
+        ·
+        <a
+          href="https://support.google.com/accessibility/android/answer/6151827?hl=es"
+          >Gestos de TalkBack</a
+        >
+        <h3 id="practicas4" tabindex="-1">
+          Laboratorio · Cinco prácticas manuales
+        </h3>
+        <p>
+          Abre cada paso y marca la práctica cuando la hayas realizado. Si
+          careces de un lector, registra «No disponible» en la comparativa. Deja
+          pendiente cualquier prueba que no hayas podido hacer.
+        </p>
+        <details id="mov-lang">
+          <summary>1 · Escucha el cambio de idioma</summary>
+          <p>
+            En una página en español esperamos
+            <code>&lt;html lang="es"&gt;</code> (3.1.1, A). El aviso de
+            traducción del navegador es una pista. Confírmalo inspeccionando el
+            atributo y el contenido.
+          </p>
+          <p>
+            Lee esta frase con tu lector y comprueba su código con el inspector.
+            <span lang="en">Your registration is complete.</span>
+          </p>
+          <p>
+            Esperamos <code>lang="en"</code> en el fragmento (3.1.2, AA). Si
+            hereda el español, puede pronunciarse mal. El cambio de voz depende
+            del lector y las voces instaladas. Hay excepciones, como nombres
+            propios o términos técnicos. Un botón sin traducir es también una
+            cuestión de localización.
+          </p>
+        </details>
+        <details id="mov-ficha">
+          <summary>2 · Encuentra y activa un botón</summary>
+          <p>
+            Desde el móvil, abre el registro de prueba en el navegador. Busca el
+            título por encabezados, recorre los campos y activa el envío vacío
+            con doble toque. Vuelve al primer error. ¿Sabes qué falta y dónde
+            escribir?
+          </p>
+          <a href="registro-lectores.html">Abrir el registro de práctica</a> ·
+          <a href="registro-lectores.html" download
+            >Descargar el HTML para el móvil</a
+          >
+          <p>
+            La dirección 127.0.0.1 solo funciona en el equipo que ejecuta la
+            app. Puedes transferir el archivo de prueba y abrirlo en un
+            navegador que permita ejecutar su código.
+          </p>
+        </details>
+        <details id="mov-compara">
+          <summary>3 · Compara dos entornos</summary>
+          <p>
+            Repite el registro con NVDA y un lector móvil o con dos lectores
+            móviles. Usa Ana y ana@example.org. Compara los errores, el orden y
+            el mensaje final. Importa que puedas terminar con la misma
+            información, aunque cada lector use palabras distintas.
+          </p>
+          <a href="#lectores">Anotar resultados por lector</a>
+        </details>
+        <details id="mov-estado">
+          <summary>4 · Comprueba un mensaje de estado</summary>
+          <p>
+            Consulta las plazas sin mover el foco. Verifica si el lector anuncia
+            el resultado y si puedes repetir la consulta. Busca 4.1.3 en la
+            lista y registra tu valoración.
+          </p>
+          <button id="consulta4">Consultar plazas</button>
+          <p id="plazas4" role="status"></p>
+          <a href="#wcag3">Revisar el criterio</a>
+        </details>
+        <details id="mov-caso">
+          <summary>5 · Investiga con ARIA y redacta una incidencia</summary>
+          <div class="pista">
+            <strong>ARIA te propone un caso ficticio.</strong> En Safari con
+            VoiceOver, al enviar una solicitud aparece «Solicitud enviada». El
+            foco sigue en Enviar y el lector queda en silencio. En Chrome con
+            NVDA sí se escucha. ¿Qué necesita saber desarrollo para
+            reproducirlo?
+          </div>
+          <p>
+            Usa datos ficticios. El borrador se guarda en este navegador. Puedes
+            descargarlo para revisarlo.
+          </p>
+          <form id="informe4">
+            <label
+              >Entorno, versiones y condiciones previas<input
+                required
+                name="Entorno"
+            /></label>
+            <label
+              >Pasos para reproducir<textarea required name="Pasos"></textarea>
+            </label>
+            <label
+              >Resultado observado y comparación<textarea
+                required
+                name="Observado"
+              ></textarea>
+            </label>
+            <label
+              >Resultado esperado<textarea required name="Esperado"></textarea>
+            </label>
+            <label
+              >Impacto en la persona<textarea
+                required
+                name="Impacto"
+              ></textarea>
+            </label>
+            <label
+              >Criterio WCAG, nivel y justificación<textarea
+                required
+                name="Criterio"
+              ></textarea>
+            </label>
+            <label
+              >Evidencia anonimizada y plan de repetición<textarea
+                required
+                name="Evidencia"
+              ></textarea>
+            </label>
+            <button>Descargar incidencia en texto</button>
+          </form>
+          <details>
+            <summary>Comparar con la propuesta de ARIA</summary>
+            <p>
+              En iPhone con Safari y VoiceOver (versiones pendientes de
+              confirmar), completa la solicitud y activa Enviar. La confirmación
+              se ve pero no se anuncia. Con NVDA y Chrome sí. Esperamos oírla
+              sin mover el foco. La persona podría repetir el envío. Investiga
+              4.1.3 (AA) porque cambia un mensaje de estado. Adjunta el registro
+              de voz sin datos personales y repite en ambos entornos tras la
+              corrección. La diferencia entre lectores merece investigación
+              antes de atribuir la causa al código.
+            </p>
+          </details>
+        </details>
+        <button data-set="4">Repasar la clase 4</button>
+        <p id="aviso4" role="status"></p>
+      </section>
+      <section id="simulacro" aria-labelledby="tituloExamen">
+        <small>ENTRENAMIENTO · SIN LÍMITE DE TIEMPO</small>
+        <h2 id="tituloExamen">Simulacro final</h2>
+        <p>
+          Responde a tres preguntas de cada clase. Al terminar verás tu
+          puntuación y las explicaciones. Tus fallos quedan pendientes hasta que
+          los aciertes. El simulacro es opcional y no cambia el progreso de las
+          clases.
+        </p>
+        <div id="inicio4">
+          <button id="nuevo4">Empezar simulacro</button>
+          <button id="repetir4">Repasar fallos</button>
+        </div>
+        <form id="examen4" hidden></form>
+        <div id="nota4" tabindex="-1"></div>
+      </section>
       <section id="repaso">
         <small>PRÁCTICA LIBRE</small>
         <h2 tabindex="-1" id="reto">Repaso general</h2>
@@ -1299,7 +1561,8 @@
           <option value="1">Clase 1 · Imágenes</option>
           <option value="2">Clase 2 · Estructura</option>
           <option value="3">Clase 3 · Semántica y WAI-ARIA</option>
-          <option value="4">Academia · 22 lecciones</option>
+          <option value="4">Clase 4 · WCAG y móvil</option>
+          <option value="5">Academia · 22 lecciones</option>
         </select>
         <p id="balance"></p>
         <p id="paso"></p>

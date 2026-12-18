@@ -1,6 +1,6 @@
 # Mis clases
 
-Desde la Academia abre **Mis clases**. Cada clase reúne resumen, ejemplos comprobables y preguntas con explicación. La primera enlaza con [cinco pruebas de imágenes](NVDA-IMAGENES.md). La segunda contiene nueve ejercicios desplegables. La tercera combina semántica y WAI-ARIA con diez prácticas. Los datos son ficticios.
+Desde la Academia abre **Mis clases**. Cada clase reúne resumen, ejemplos comprobables y preguntas con explicación. La primera enlaza con [cinco pruebas de imágenes](NVDA-IMAGENES.md). La segunda contiene nueve ejercicios desplegables. La tercera combina semántica y WAI-ARIA con diez prácticas. La cuarta reúne WCAG, lectores móviles y cinco prácticas. Los datos son ficticios.
 
 ## Cómo revisarlo como QA
 
@@ -8,18 +8,18 @@ Desde la Academia abre **Mis clases**. Cada clase reúne resumen, ejemplos compr
 2. En la segunda clase despliega cada ejercicio antes de usar las teclas rápidas. Anota navegador, versión de NVDA, pasos, resultado esperado, locución real e impacto. Compara los encabezados con HeadingsMap.
 3. En el correo comprueba el vacío, el formato incorrecto y la corrección. Revisa que el resumen devuelve el foco, el mensaje se asocia al campo y el error desaparece al validar de nuevo.
 4. Filtra los atajos por herramienta, tecla o acción. Prueba «tablas», «NVDA» y una búsqueda sin coincidencias. Borra el filtro para recuperar todos.
-5. Comprueba el repaso por clase (5, 9 y 10 preguntas), Academia (62) y todo el curso (86 en orden aleatorio). Cada respuesta cuenta una sola vez. Cambiar de modalidad o recargar reinicia la ronda. El repaso no escribe en el almacenamiento de la Academia.
+5. Comprueba el repaso por clase (5, 9, 10 y 10 preguntas), Academia (62) y todo el curso (96 en orden aleatorio). Cada respuesta cuenta una sola vez. Cambiar de modalidad o recargar reinicia la ronda. El repaso no escribe en el almacenamiento de la Academia.
 
 ## Progreso de las clases
 
-El porcentaje global suma los aciertos únicos y las prácticas completadas de las clases y divide por el total de ambas actividades. Las preguntas propias de la Academia quedan aparte. Al añadir la clase 3 las dos primeras clases completas pasan a representar 28 de 48 (58 %). Con 47 de 48 se muestra 98 % y con 48 de 48, 100 %.
+El porcentaje global suma los aciertos únicos y las prácticas completadas de las clases y divide por el total de ambas actividades. Las preguntas propias de la Academia quedan aparte. Con las tres primeras clases completas se muestran 48 de 63 (76 %). Con 62 de 63 se muestra 98 % y con 63 de 63, 100 %.
 
 Cada clase muestra Sin empezar, En proceso o Finalizado. El último estado requiere acertar todas sus preguntas y completar todas sus prácticas manuales. Un error posterior durante un repaso no borra un acierto. Abrir una práctica no la completa.
 
 - Las tarjetas permiten continuar con las pendientes, repetir las falladas y consultar el estado de cada pregunta. Al recargar se reinicia la ronda, pero se conservan los aciertos de clase, también los del repaso mixto.
 - En la clase 1 se consulta aq.nvda.imagenes.v1. Solo cuenta «Coincide con lo esperado». Comprueba que «Requiere revisión» mantiene la clase en proceso y que se actualiza al volver del laboratorio.
-- En las clases 2 y 3 se marca cada ejercicio tras realizarlo. Quitar una marca reabre una clase finalizada.
-- aq.clases.v1 guarda preguntas de las tres clases y las marcas de la segunda y la tercera por navegador y origen. Las respuestas anteriores que solo existían en memoria no se pueden reconstruir.
+- En las clases 2, 3 y 4 se marca cada ejercicio tras realizarlo. Quitar una marca reabre una clase finalizada.
+- aq.clases.v1 guarda preguntas de las cuatro clases y las marcas manuales desde la segunda por navegador y origen. Las respuestas anteriores que solo existían en memoria no se pueden reconstruir.
 
 ## Clase 3 · Prueba manual
 
@@ -41,6 +41,14 @@ Las comprobaciones automáticas con Playwright y axe complementan el recorrido m
 
 - En clases.html#lectores hay guías de NVDA, VoiceOver (iPhone y Mac) y TalkBack. En Atajos busca el nombre del lector o un gesto. Las combinaciones son orientativas y dependen de la configuración.
 - En registro-lectores.html prueba el envío vacío, el correo sin arroba y la corrección. La descarga contiene todo lo necesario para abrir la práctica localmente en un navegador con JavaScript. No se envían ni guardan los valores del formulario. Si solo se dispone de un visor de documentos en el móvil, prueba en un navegador compatible.
-- Anota seis comprobaciones por lector en Mis resultados por lector. Guarda los resultados en el mismo navegador y origen (aq.lectores.v1). No se sincronizan entre dispositivos. La actividad es opcional, sin modificar las 48 actividades ni el progreso anterior.
-- En clases.html#wcag3 filtra 29 criterios de Perceptible, 34 de Operable y 21 de Comprensible (ampliación). Los niveles son filtros exactos. Para evaluar conformidad AA hay que revisar también A, el principio 4 y los demás requisitos de conformidad. Las fichas son ejemplos de prueba, no una auditoría completa.
+- Anota seis comprobaciones por lector en Mis resultados por lector. Guarda los resultados en el mismo navegador y origen (aq.lectores.v1). No se sincronizan entre dispositivos. La actividad es opcional, sin modificar las 63 actividades ni el progreso anterior.
+- En clases.html#wcag3 filtra 29 criterios de Perceptible, 34 de Operable, 21 de Comprensible y 2 de Robusto. Los niveles son filtros exactos. Para evaluar conformidad AA hay que revisar también A, el principio 4 y los demás requisitos de conformidad. Las fichas son ejemplos de prueba, no una auditoría completa.
 - Comprueba manualmente la locución y los gestos en dispositivos reales. Playwright prueba el formulario sin servidor, los filtros y la persistencia. El análisis de axe cubre una muestra de estados.
+
+## Clase 4 · WCAG y móvil
+
+- Abre clases.html#cuatro. Revisa los cuatro principios, compara NVDA con VoiceOver y TalkBack y practica los cambios de idioma, el registro, la comparación de entornos, los mensajes de estado y la comunicación con desarrollo. La teoría aporta diez aciertos. Las cinco prácticas manuales se marcan por separado.
+- La lista guarda una auditoría de práctica por navegador y origen en aq.auditoria.v1. WCAG 2.2 tiene 86 criterios vigentes. Se excluye 4.1.1, retirado de esta versión. Los filtros de consulta conservan los resultados.
+- El caso de ARIA guarda un único borrador local en aq.informe4.v1. Usa información ficticia. Descarga el texto y compáralo con la propuesta. La comparación es manual.
+- En clases.html#simulacro se eligen tres preguntas por clase sin repetición. Al finalizar se guarda el último resultado por pregunta en aq.simulacro.v1. Repite los errores hasta acertarlos. Recargar antes de terminar descarta el intento en curso. El simulacro es opcional.
+- Verifica con dispositivos reales la pronunciación, los gestos y la salida de voz. Anota versiones y configuraciones y restaura los ajustes de reconocimiento al terminar.

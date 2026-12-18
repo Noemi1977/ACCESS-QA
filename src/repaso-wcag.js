@@ -672,6 +672,22 @@
       "Repite el acceso sin depender de memorizar, transcribir ni reconocer imágenes. Comprueba alternativas o asistencia.",
       "Revisión manual",
     ],
+    [
+      "4.1.2",
+      "A",
+      "Nombre, función y valor",
+      "name-role-value",
+      "Inspecciona un desplegable y ábrelo con teclado. Compara el nombre, el rol, el valor y el estado anunciado antes y después.",
+      "Inspector y lector",
+    ],
+    [
+      "4.1.3",
+      "AA",
+      "Mensajes de estado",
+      "status-messages",
+      "Actualiza los resultados de una búsqueda. Comprueba que se comunica el nuevo recuento sin mover el foco.",
+      "Lector de pantalla",
+    ],
   ];
   const el = (id) => document.getElementById(id);
   const normalizar = (s) =>
@@ -679,6 +695,26 @@
       .toLowerCase()
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "");
+  const claveWC = "aq.auditoria.v1";
+  const opciones = ["Sin probar", "Cumple", "No cumple", "No aplica"];
+  let revision = {};
+  try {
+    const datos = JSON.parse(localStorage.getItem(claveWC));
+    if (datos && typeof datos === "object" && !Array.isArray(datos))
+      revision = datos;
+  } catch {}
+  const valor = (id) =>
+    opciones.includes(revision[id]) ? revision[id] : opciones[0];
+  function recuento() {
+    el("auditoria").textContent =
+      "Total de la auditoría · " +
+      opciones
+        .map(
+          (op) => op + " " + fichas.filter(([id]) => valor(id) === op).length,
+        )
+        .join(" · ");
+  }
+  recuento();
   function filtrar() {
     const consulta = normalizar(el("criterio").value.trim());
     const lista = el("fichas");
@@ -700,7 +736,21 @@
       const enlace = document.createElement("a");
       enlace.href = "https://www.w3.org/TR/WCAG22/#" + slug;
       enlace.textContent = "Consultar " + id + " en el W3C (en inglés)";
-      ficha.append(resumen, herramienta, accion, enlace);
+      const label = document.createElement("label"),
+        select = document.createElement("select");
+      for (const op of opciones) select.add(new Option(op, op));
+      select.value = valor(id);
+      select.onchange = () => {
+        revision[id] = select.value;
+        recuento();
+        try {
+          localStorage.setItem(claveWC, JSON.stringify(revision));
+        } catch {
+          el("aviso").textContent = "No se pudo guardar la auditoría.";
+        }
+      };
+      label.append("Resultado de " + id, select);
+      ficha.append(resumen, herramienta, accion, enlace, label);
       lista.append(ficha);
     }
     el("recuento").textContent =
