@@ -189,3 +189,5 @@ npm.cmd test
 ## Autora
 
 Noemí Casaprima
+
+El icono de pestaña de ARIA se sirve desde `src/aria/favicon.svg`. Las cuatro páginas usan una ruta relativa. Al compartir solo el HTML del registro, el ejercicio sigue funcionando sin el icono.

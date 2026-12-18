@@ -56,3 +56,21 @@ test("Pista automática del laboratorio y ayuda en Fundamentos", async ({
   await page.locator('#quiz button[data-correct="false"]').first().click();
   await expect(page.locator(".aq-advice")).toHaveCount(1);
 });
+
+test("Las cuatro páginas cargan el icono de ARIA", async ({ page }) => {
+  for (const ruta of ["/", "/clases.html", "/nvda-imagenes.html", "/registro-lectores.html"]) {
+    await page.goto(ruta);
+    const icono = page.locator('link[rel="icon"]');
+    await expect(icono).toHaveAttribute("href", "src/aria/favicon.svg");
+    const url = await icono.evaluate((link) => link.href);
+    const recurso = await page.request.get(url);
+    expect(recurso.ok()).toBe(true);
+    expect(recurso.headers()["content-type"]).toContain("image/svg+xml");
+    expect(await icono.evaluate(async (link) => {
+      const imagen = new Image();
+      imagen.src = link.href;
+      await imagen.decode();
+      return imagen.naturalWidth;
+    })).toBe(64);
+  }
+});
