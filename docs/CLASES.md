@@ -52,3 +52,13 @@ Las comprobaciones automáticas con Playwright y axe complementan el recorrido m
 - El caso de ARIA guarda un único borrador local en aq.informe4.v1. Usa información ficticia. Descarga el texto y compáralo con la propuesta. La comparación es manual.
 - En clases.html#simulacro se eligen tres preguntas por clase sin repetición. Al finalizar se guarda el último resultado por pregunta en aq.simulacro.v1. Repite los errores hasta acertarlos. Recargar antes de terminar descarta el intento en curso. El simulacro es opcional.
 - Verifica con dispositivos reales la pronunciación, los gestos y la salida de voz. Anota versiones y configuraciones y restaura los ajustes de reconocimiento al terminar.
+
+## Cuestionario final del curso
+
+En clases.html#evaluacion aparecen las diez preguntas de QA en orden fijo. Cada respuesta tiene tres opciones y un único acierto posible. Comprueba que no se pueda avanzar sin elegir. La nota y las explicaciones aparecen al terminar. El repaso puntúa solo las preguntas repetidas. La clave local aq.evaluacion.v1 conserva el último resultado por pregunta al terminar cada intento, sin modificar el simulacro aleatorio, las clases ni la Academia. Si recargas durante un intento, ese intento se pierde.
+
+## Evaluación global
+
+Desde la Academia o Mis clases abre clases.html#final. Puedes probar antes de terminar. La recomendación tiene en cuenta las 22 lecciones y las 63 actividades. Cada intento mezcla las 10 preguntas del cuestionario, una por lección y dos por clase. Se excluyen del sorteo de la clase 4 las preguntas de contraste e imágenes ya presentes en el cuestionario. El objetivo orientativo es 32 de 40. Revisa primero los temas con errores y comprueba tus habilidades en las prácticas manuales.
+
+La clave aq.final.v1 conserva la última nota completa y los fallos pendientes. Tras cada pregunta confirmada de la evaluación completa guarda el orden y las respuestas para continuar tras recargar en el mismo navegador y origen. Un intento completo nuevo reemplaza la nota y los fallos anteriores al terminar. El repaso de fallos no sustituye la nota y no se reanuda si cierras a mitad.

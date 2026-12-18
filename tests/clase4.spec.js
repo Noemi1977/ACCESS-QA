@@ -84,3 +84,89 @@ test("Simulacro accesible a 320 px y reintento de errores sin alterar las clases
   );
   await expect(page.locator("#actividades")).toContainText("0 de 63");
 });
+test("Cuestionario QA en orden fijo, corrección y repaso independiente", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 680 });
+  await page.click('a[href="#evaluacion"]');
+  await page.press("#nuevoQA", "Enter");
+  const bloque = page.locator("#examenQA");
+  await bloque.locator("button").click();
+  await expect(bloque.locator("legend")).toContainText("1 de 10");
+  expect(
+    (await new Axe({ page }).include("#evaluacion").analyze()).violations,
+  ).toEqual([]);
+  for (const [i, k] of [1, 0, 2, 1, 0, 2, 1, 1, 2, 1].entries()) {
+    await expect(bloque.locator("legend")).toContainText(i + 1 + " de 10");
+    await expect(bloque.locator("input")).toHaveCount(3);
+    await bloque.locator("input").nth(k).press("Space");
+    await expect(page.locator("#notaQA")).toBeEmpty();
+    await bloque.locator("button").press("Enter");
+  }
+  await expect(page.locator("#notaQA h3")).toHaveText(
+    "9 de 10 aciertos · 90 %",
+  );
+  await expect(page.locator("#notaQA details[open]")).toContainText(
+    "imágenes informativas",
+  );
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
+  await page.reload();
+  await expect(page.locator("#repetir4")).toBeDisabled();
+  await page.click("#repetirQA");
+  await expect(bloque.locator("legend")).toContainText("1 de 1");
+  await bloque.locator("input").first().check();
+  await bloque.locator("button").click();
+  await expect(page.locator("#notaQA h3")).toContainText("1 de 1 aciertos");
+  await expect(page.locator("#repetirQA")).toBeDisabled();
+  await expect(page.locator("#actividades")).toContainText("0 de 63");
+});
+test("Evaluación completa, pausa, cobertura del temario y nota independiente", async ({
+  page,
+}) => {
+  test.slow();
+  await page.setViewportSize({ width: 320, height: 680 });
+  await page.goto("/");
+  await page.click("#accesoFinal");
+  await page.click("#nuevoFinal");
+  const form = page.locator("#examenFinal");
+  await form.locator("input").first().check();
+  await form.locator("button").press("Enter");
+  const segunda = await form.locator("legend").innerText();
+  const ids = await page.evaluate(
+    () => JSON.parse(localStorage.getItem("aq.final.v1")).intento.ids,
+  );
+  expect(new Set(ids).size).toBe(40);
+  for (const [prefijo, total] of [
+    ["qa-", 10],
+    ["academia-", 22],
+    ["c1-", 2],
+    ["c2-", 2],
+    ["c3-", 2],
+    ["c4-", 2],
+  ])
+    expect(ids.filter((id) => id.startsWith(prefijo))).toHaveLength(total);
+  await page.reload();
+  await page.click("#nuevoFinal");
+  await expect(form.locator("legend")).toHaveText(segunda);
+  expect(
+    (await new Axe({ page }).include("#final").analyze()).violations,
+  ).toEqual([]);
+  for (let i = 1; i < 40; i++) {
+    await form.locator("input").first().press("Space");
+    await form.locator("button").press("Enter");
+  }
+  await expect(page.locator("#notaFinal details")).toHaveCount(40);
+  await expect(page.locator("#notaFinal li")).toHaveCount(27);
+  const nota = await page.innerText("#ultimaFinal");
+  expect(nota).toContain("de 40 aciertos");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
+  await page.reload();
+  await expect(page.locator("#ultimaFinal")).toHaveText(nota);
+  await expect(page.locator("#repetirFinal")).toBeEnabled();
+  await expect(page.locator("#repetirQA")).toBeDisabled();
+  await expect(page.locator("#actividades")).toContainText("0 de 63");
+});

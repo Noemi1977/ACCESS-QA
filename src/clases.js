@@ -523,8 +523,14 @@
       explicacion,
       origen,
     }));
-  const academia = EstadoQA.crearCurso(lessons, temasFundamentos).flatMap((l) =>
-    l.quiz.map((p) => ({ ...p, origen: l.titulo })),
+  const cursoQA = EstadoQA.crearCurso(lessons, temasFundamentos);
+  const academia = cursoQA.flatMap((l) =>
+    l.quiz.map((p, i) => ({
+      ...p,
+      origen: l.titulo,
+      leccion: l.index,
+      id: "academia-" + l.id + "-" + i,
+    })),
   );
   const bancos = [
     [],
@@ -751,6 +757,25 @@
         q(".seguir").textContent = "Repetir falladas";
     }
     const barra = el("global");
+    const done = leer("aq.curso.v1").done;
+    const superadas = cursoQA.filter((l) => done?.[l.index] === true).length;
+    const listo = superadas === cursoQA.length && realizadas === actividades;
+    el("preparacion").textContent =
+      "Has superado " +
+      superadas +
+      " de " +
+      cursoQA.length +
+      " lecciones y completado " +
+      realizadas +
+      " de " +
+      actividades +
+      " actividades. " +
+      (listo
+        ? "¡Es el momento de evaluarte!"
+        : "Te recomendamos terminar el temario antes de empezar. Puedes probar ahora para conocer tu nivel.");
+    el("irFinal").textContent = listo
+      ? "¡Temario completado! Haz la evaluación final"
+      : "Evaluación final · 40 preguntas";
     barra.max = actividades;
     barra.value = realizadas;
     const porcentaje =
@@ -782,7 +807,8 @@
   actualizar();
   window.addEventListener("pageshow", actualizar);
   window.addEventListener("storage", (e) => {
-    if (e.key === "aq.nvda.imagenes.v1") actualizar();
+    if (e.key === "aq.nvda.imagenes.v1" || e.key === "aq.curso.v1")
+      actualizar();
   });
   function iniciarClase(n, lista) {
     el("modo").value = String(n);
@@ -913,101 +939,309 @@
     (el("plazas4").textContent =
       ++consultas % 2 ? "Dos plazas disponibles." : "Una plaza disponible.");
 
-  const claveFinal = "aq.simulacro.v1",
-    final = leer(claveFinal);
-  const examen = el("examen4"),
-    nota = el("nota4");
-  const todas = clases.flatMap(({ n }) => bancos[n]);
-  function fallos() {
-    return todas.filter((p) => final[p.id] === false);
+  const cuestionarioQA = adaptar(
+    [
+      [
+        "¿Cuál es el objetivo principal de una evaluación de accesibilidad digital?",
+        [
+          "Comprobar únicamente el diseño visual.",
+          "Detectar barreras que dificultan el acceso y uso de los contenidos digitales.",
+          "Medir exclusivamente la velocidad de carga.",
+        ],
+        1,
+        "Una página puede cargar rápido y tener buen aspecto aunque una persona que usa el teclado no pueda enviar el formulario.",
+      ],
+      [
+        "¿Cuáles son los cuatro principios fundamentales de las WCAG 2.2?",
+        [
+          "Perceptible, operable, comprensible y robusto.",
+          "Visual, auditivo, físico y cognitivo.",
+          "Diseño, desarrollo, mantenimiento y evaluación.",
+        ],
+        0,
+        "Comprueba si la persona percibe el contenido, maneja la interfaz, comprende las instrucciones y puede utilizar sus productos de apoyo.",
+      ],
+      [
+        "¿Qué combinación de métodos es más adecuada para evaluar la accesibilidad de una web?",
+        [
+          "Utilizar exclusivamente herramientas automáticas.",
+          "Realizar únicamente una inspección visual.",
+          "Combinar herramientas automáticas con pruebas manuales.",
+        ],
+        2,
+        "Un validador puede detectar que falta una alternativa textual. Hace falta revisar el contexto para saber si la descripción es útil.",
+      ],
+      [
+        "¿Qué herramienta permite analizar automáticamente determinados problemas de accesibilidad web?",
+        ["Microsoft Excel.", "Axe.", "Microsoft Outlook."],
+        1,
+        "Axe detecta determinados problemas, por ejemplo, botones sin nombre accesible. Completa el análisis probando la interacción.",
+      ],
+      [
+        "¿Qué debe comprobarse durante una prueba de navegación mediante teclado?",
+        [
+          "Que todos los elementos interactivos sean accesibles, el foco sea visible y el orden resulte lógico.",
+          "Que los elementos funcionen únicamente con el ratón.",
+          "Que el usuario pueda cambiar el color de la página.",
+        ],
+        0,
+        "Recorre el flujo con Tab y Mayús + Tab. Usa las flechas cuando corresponda y comprueba que puedes activar los controles y salir de ellos.",
+      ],
+      [
+        "¿Cuál es la relación mínima de contraste exigida por WCAG para texto de tamaño normal en el nivel AA?",
+        ["2:1.", "3:1.", "4,5:1."],
+        2,
+        "El criterio 1.4.3 exige al menos 4,5:1 para texto normal. El umbral de 3:1 se aplica al texto grande.",
+      ],
+      [
+        "¿Qué debe comprobar un tester cuando amplía el texto de una página al 200 %?",
+        [
+          "Que los colores cambien automáticamente.",
+          "Que no se pierda contenido ni funcionalidad y que no se produzcan solapamientos.",
+          "Que la página mantenga exactamente su tamaño original.",
+        ],
+        1,
+        "En la prueba de 1.4.4 revisa si al ampliar el texto se corta una instrucción, se tapa un botón o deja de ser posible completar una tarea.",
+      ],
+      [
+        "¿Qué debe verificar un tester cuando una página contiene imágenes informativas?",
+        [
+          "Que tengan alternativas textuales adecuadas que transmitan su información.",
+          "Que todas tengan el mismo texto alternativo.",
+          "Que únicamente puedan visualizarse con el ratón.",
+        ],
+        0,
+        "Según 1.1.1, la alternativa debe comunicar la información en su contexto. Si dos carteles muestran horarios distintos, repetir «Horario» en ambos oculta cuándo abre cada centro.",
+      ],
+      [
+        "¿Qué debe comprobarse al evaluar un formulario accesible?",
+        [
+          "Que todos los campos tengan exactamente el mismo tamaño.",
+          "Que los errores se indiquen exclusivamente mediante colores.",
+          "Que los campos tengan etiquetas descriptivas y los errores puedan identificarse y corregirse.",
+        ],
+        2,
+        "Prueba con un correo sin arroba. Comprueba que se identifica el campo y se explica el error con texto, incluso si no distingues el color.",
+      ],
+      [
+        "¿Qué debe incluir una muestra representativa para evaluar la accesibilidad de un sitio web?",
+        [
+          "Únicamente la página de inicio.",
+          "Páginas relevantes, diferentes componentes y procesos completos de interacción.",
+          "Exclusivamente las páginas que no contienen formularios.",
+        ],
+        1,
+        "Para evaluar una reserva, recorre la selección de fecha, los datos, los errores y la confirmación. Incluye también otros tipos de páginas y componentes del sitio.",
+      ],
+    ],
+    "Evaluación QA",
+  ).map((p, i) => ({ ...p, id: "qa-" + (i + 1) }));
+
+  const preguntasClases = clases.flatMap(({ n }) => bancos[n]);
+  const temasFinales = [...cuestionarioQA, ...academia, ...preguntasClases];
+  function generarFinal() {
+    const porLeccion = cursoQA.map(
+      (l) => mezclar(academia.filter((p) => p.leccion === l.index))[0],
+    );
+    const porClase = clases.flatMap(({ n }) =>
+      mezclar(
+        bancos[n].filter(
+          (p) => !["c4-contraste", "c4-imagenes"].includes(p.id),
+        ),
+      ).slice(0, 2),
+    );
+    return mezclar([...cuestionarioQA, ...porLeccion, ...porClase]);
   }
-  function menuFinal() {
-    const total = fallos().length;
-    el("repetir4").disabled = !total;
-    el("repetir4").textContent = "Repasar fallos (" + total + ")";
-  }
-  function simular(lista) {
-    nota.replaceChildren();
-    el("inicio4").hidden = true;
-    examen.hidden = false;
-    examen.replaceChildren();
-    let indice = 0;
-    const respuestas = [];
-    function preguntar() {
-      const p = lista[indice];
-      const grupo = document.createElement("fieldset");
-      const pregunta = document.createElement("legend");
-      pregunta.textContent =
-        indice +
-        1 +
-        " de " +
-        lista.length +
-        " · " +
-        p.origen +
-        " · " +
-        p.pregunta;
-      grupo.append(pregunta);
-      p.opciones.forEach((opcion, i) => {
-        const label = document.createElement("label"),
-          radio = document.createElement("input");
-        radio.type = "radio";
-        radio.name = "opcion";
-        radio.value = i;
-        radio.required = true;
-        label.append(radio, " " + opcion);
-        grupo.append(label);
-      });
-      const boton = document.createElement("button");
-      boton.textContent =
-        indice + 1 === lista.length ? "Ver resultados" : "Continuar";
-      examen.replaceChildren(grupo, boton);
-      grupo.querySelector("input").focus();
+  function informeFinal(lista, respuestas) {
+    const bloques = new Map();
+    for (const [i, p] of lista.entries()) {
+      const nombre = p.clase
+        ? "Clase " +
+          p.clase +
+          " · " +
+          clases.find((c) => c.n === p.clase).titulo
+        : p.origen;
+      if (!bloques.has(nombre)) bloques.set(nombre, { bien: 0, total: 0 });
+      const b = bloques.get(nombre);
+      b.total++;
+      if (respuestas[i] === p.correcta) b.bien++;
     }
-    examen.onsubmit = (e) => {
-      e.preventDefault();
-      respuestas.push(Number(new FormData(examen).get("opcion")));
-      if (++indice < lista.length) return preguntar();
-      const titulo = document.createElement("h3");
-      nota.append(titulo);
-      let puntos = 0;
-      lista.forEach((p, i) => {
-        const bien = respuestas[i] === p.correcta;
-        final[p.id] = bien;
-        if (bien) puntos++;
-        const d = document.createElement("details"),
-          s = document.createElement("summary"),
-          exp = document.createElement("p");
-        s.textContent = (bien ? "Acierto" : "Revisar") + " · " + p.pregunta;
-        exp.textContent =
-          "Elegiste «" +
-          p.opciones[respuestas[i]] +
-          "». Respuesta correcta: " +
-          p.opciones[p.correcta] +
-          ". " +
-          p.explicacion;
-        d.append(s, exp);
-        d.open = !bien;
-        nota.append(d);
-      });
-      guardarExtra(claveFinal, final);
-      titulo.textContent =
-        puntos +
+    const ul = document.createElement("ul");
+    for (const [nombre, b] of [...bloques].sort(
+      (a, b) => a[1].bien / a[1].total - b[1].bien / b[1].total,
+    )) {
+      const li = document.createElement("li");
+      li.textContent =
+        (b.bien < b.total ? "Repasa · " : "") +
+        nombre +
+        " · " +
+        b.bien +
         " de " +
-        lista.length +
-        " aciertos · " +
-        Math.round((100 * puntos) / lista.length) +
-        " %";
-      examen.hidden = true;
-      el("inicio4").hidden = false;
-      menuFinal();
-      titulo.tabIndex = -1;
-      titulo.focus();
-    };
-    preguntar();
+        b.total;
+      ul.append(li);
+    }
+    return ul;
   }
-  el("nuevo4").onclick = () =>
-    simular(clases.flatMap(({ n }) => mezclar([...bancos[n]]).slice(0, 3)));
-  el("repetir4").onclick = () => simular(fallos());
-  menuFinal();
+  function prepararEvaluacion(sufijo, claveFinal, todas, generar) {
+    const final = leer(claveFinal);
+    const completa = sufijo === "Final";
+    const nuevo = el("nuevo" + sufijo);
+    const pendientes = final.intento;
+    const reanudar =
+      completa &&
+      Array.isArray(pendientes?.ids) &&
+      pendientes.ids.length === 40 &&
+      pendientes.ids.every((id) => todas.some((p) => p.id === id)) &&
+      Array.isArray(pendientes.respuestas) &&
+      pendientes.respuestas.length < 40;
+    if (reanudar)
+      nuevo.textContent =
+        "Continuar evaluación · pregunta " + (pendientes.respuestas.length + 1);
+    function ultima() {
+      if (completa && typeof final.nota === "string")
+        el("ultimaFinal").textContent =
+          "Última evaluación completa · " + final.nota;
+    }
+    ultima();
+    const examen = el("examen" + sufijo),
+      nota = el("nota" + sufijo),
+      inicio = el("inicio" + sufijo),
+      repetir = el("repetir" + sufijo);
+    function fallos() {
+      return todas.filter((p) => final[p.id] === false);
+    }
+    function menuFinal() {
+      const total = fallos().length;
+      repetir.disabled = !total;
+      repetir.textContent = "Repasar fallos (" + total + ")";
+    }
+    function simular(lista, repaso = false, respuestas = []) {
+      const puntua = completa && !repaso;
+      nota.replaceChildren();
+      inicio.hidden = true;
+      examen.hidden = false;
+      examen.replaceChildren();
+      let indice = respuestas.length;
+      function preguntar() {
+        const p = lista[indice];
+        const grupo = document.createElement("fieldset");
+        const pregunta = document.createElement("legend");
+        pregunta.textContent =
+          indice +
+          1 +
+          " de " +
+          lista.length +
+          " · " +
+          p.origen +
+          " · " +
+          p.pregunta;
+        grupo.append(pregunta);
+        p.opciones.forEach((opcion, i) => {
+          const label = document.createElement("label"),
+            radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "opcion";
+          radio.value = i;
+          radio.required = true;
+          label.append(radio, " " + opcion);
+          grupo.append(label);
+        });
+        const boton = document.createElement("button");
+        boton.textContent =
+          indice + 1 === lista.length ? "Ver resultados" : "Continuar";
+        examen.replaceChildren(grupo, boton);
+        grupo.querySelector("input").focus();
+      }
+      examen.onsubmit = (e) => {
+        e.preventDefault();
+        respuestas.push(Number(new FormData(examen).get("opcion")));
+        if (++indice < lista.length) {
+          if (puntua) {
+            final.intento = { ids: lista.map((p) => p.id), respuestas };
+            guardarExtra(claveFinal, final);
+          }
+          return preguntar();
+        }
+        if (puntua) {
+          delete final.intento;
+          for (const p of todas) delete final[p.id];
+          nuevo.textContent = "Empezar otra evaluación";
+        }
+        const titulo = document.createElement("h3");
+        nota.append(titulo);
+        let puntos = 0;
+        lista.forEach((p, i) => {
+          const bien = respuestas[i] === p.correcta;
+          final[p.id] = bien;
+          if (bien) puntos++;
+          const d = document.createElement("details"),
+            s = document.createElement("summary"),
+            exp = document.createElement("p");
+          s.textContent = (bien ? "Acierto" : "Revisar") + " · " + p.pregunta;
+          exp.textContent =
+            "Elegiste «" +
+            p.opciones[respuestas[i]] +
+            "». Respuesta correcta: " +
+            p.opciones[p.correcta].replace(/\.$/, "") +
+            ". " +
+            p.explicacion;
+          d.append(s, exp);
+          d.open = !bien;
+          nota.append(d);
+        });
+
+        titulo.textContent =
+          puntos +
+          " de " +
+          lista.length +
+          " aciertos · " +
+          Math.round((100 * puntos) / lista.length) +
+          " %";
+        if (puntua) {
+          titulo.textContent +=
+            puntos / lista.length >= 0.8
+              ? " · Objetivo alcanzado"
+              : " · Sigue repasando";
+          final.nota = titulo.textContent;
+          ultima();
+          const h = document.createElement("h4");
+          h.textContent = "Resultados por tema";
+          titulo.after(h, informeFinal(lista, respuestas));
+        }
+        guardarExtra(claveFinal, final);
+        examen.hidden = true;
+        inicio.hidden = false;
+        menuFinal();
+        titulo.tabIndex = -1;
+        titulo.focus();
+      };
+      preguntar();
+    }
+
+    nuevo.onclick = () => {
+      if (reanudar && final.intento === pendientes)
+        simular(
+          pendientes.ids.map((id) => todas.find((p) => p.id === id)),
+          false,
+          [...pendientes.respuestas],
+        );
+      else simular(generar());
+    };
+    repetir.onclick = () => simular(fallos(), true);
+    menuFinal();
+  }
+  prepararEvaluacion(
+    "4",
+    "aq.simulacro.v1",
+    clases.flatMap(({ n }) => bancos[n]),
+    () => clases.flatMap(({ n }) => mezclar([...bancos[n]]).slice(0, 3)),
+  );
+  prepararEvaluacion(
+    "QA",
+    "aq.evaluacion.v1",
+    cuestionarioQA,
+    () => cuestionarioQA,
+  );
+  prepararEvaluacion("Final", "aq.final.v1", temasFinales, generarFinal);
   empezar();
 })();

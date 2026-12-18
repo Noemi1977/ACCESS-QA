@@ -388,11 +388,15 @@
       #cuatro dd {
         margin: 0 0 1rem;
       }
+      #examenFinal label,
+      #examenQA label,
       #examen4 label,
       #fichas select {
         display: block;
         margin: 0.6rem 0;
       }
+      #examenFinal legend,
+      #examenQA legend,
       #examen4 legend {
         font-weight: bold;
         max-width: 100%;
@@ -442,6 +446,7 @@
             <span id="actividades"></span><span id="finalizadas"></span>
           </div>
         </div>
+        <p><a id="irFinal" href="#final">Evaluación final · 40 preguntas</a></p>
         <div class="tarjetas"></div>
         <p id="aviso" role="status"></p>
       </div>
@@ -1324,6 +1329,7 @@
         <nav aria-label="Contenido de la clase 4">
           <a href="#practicas4">Laboratorio</a
           ><a href="#wcag3">Lista de comprobación WCAG</a
+          ><a href="#evaluacion">Cuestionario del curso</a
           ><a href="#simulacro">Simulacro final</a>
         </nav>
         <h3>Cuatro preguntas para revisar una solicitud</h3>
@@ -1531,6 +1537,28 @@
         <button data-set="4">Repasar la clase 4</button>
         <p id="aviso4" role="status"></p>
       </section>
+      <section id="evaluacion" aria-labelledby="tituloQA">
+        <small>PRÁCTICA · PERFIL QA</small>
+        <h2 id="tituloQA">
+          Cuestionario de evaluación de accesibilidad digital
+        </h2>
+        <p>
+          Responde a las 10 preguntas del curso en su orden original. Elige una
+          de las tres opciones y pulsa «Continuar». Cada acierto vale un punto.
+        </p>
+        <p>
+          Al terminar verás tu nota sobre 10 y la explicación de cada respuesta.
+          Puedes repetir solo los fallos. Se guardan en este navegador al
+          finalizar el intento. El cuestionario y el simulacro tienen resultados
+          independientes y no cambian tu progreso en las clases.
+        </p>
+        <div id="inicioQA">
+          <button id="nuevoQA">Empezar cuestionario</button>
+          <button id="repetirQA">Repasar fallos</button>
+        </div>
+        <form id="examenQA" hidden></form>
+        <div id="notaQA" tabindex="-1"></div>
+      </section>
       <section id="simulacro" aria-labelledby="tituloExamen">
         <small>ENTRENAMIENTO · SIN LÍMITE DE TIEMPO</small>
         <h2 id="tituloExamen">Simulacro final</h2>
@@ -1546,6 +1574,33 @@
         </div>
         <form id="examen4" hidden></form>
         <div id="nota4" tabindex="-1"></div>
+      </section>
+      <section id="final" aria-labelledby="tituloFinal">
+        <small>CIERRE DEL TEMARIO · 40 PREGUNTAS</small>
+        <h2 id="tituloFinal">Evaluación final de accesibilidad</h2>
+        <p id="preparacion"></p>
+        <p>
+          Comprueba lo que recuerdas con las 10 preguntas del curso, una por
+          cada lección de la Academia y dos por clase. El orden cambia en cada
+          intento. Selecciona una respuesta y pulsa Continuar.
+        </p>
+        <p>
+          El objetivo orientativo es alcanzar 32 de 40 aciertos (80 %). Verás
+          los resultados por tema al terminar. Completa también las prácticas
+          con teclado y lector para comprobar tus habilidades.
+        </p>
+        <p>
+          Sin límite de tiempo. Cada vez que avances se guardará tu posición en
+          este navegador. El repaso de fallos no modifica la nota del último
+          intento completo.
+        </p>
+        <p id="ultimaFinal"></p>
+        <div id="inicioFinal">
+          <button id="nuevoFinal">Empezar evaluación final</button>
+          <button id="repetirFinal">Repasar fallos</button>
+        </div>
+        <form id="examenFinal" hidden></form>
+        <div id="notaFinal" tabindex="-1"></div>
       </section>
       <section id="repaso">
         <small>PRÁCTICA LIBRE</small>

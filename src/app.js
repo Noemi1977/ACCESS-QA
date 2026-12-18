@@ -494,6 +494,7 @@ const buttons = areas.map((area, k) => {
   return b;
 });
 function dashboard(n) {
+  el("accesoFinal").textContent = n === curso.length ? "Temario completado · Haz la evaluación final" : "Evaluación final";
   const percent = EstadoQA.porcentaje(n, curso.length);
   el("percent").textContent = percent + " %";
   el("ring").style.setProperty("--angle", percent * 3.6 + "deg");
