@@ -552,7 +552,7 @@
     }
     return {};
   }
-  const estado = leer(clave);
+  let estado = leer(clave);
   function guardar() {
     try {
       localStorage.setItem(clave, JSON.stringify(estado));
@@ -683,6 +683,7 @@
       iniciarClase(n, cuenta(n).falladas);
     document.querySelector(".tarjetas").append(card);
   }
+  let finalDisponible = false;
   function actualizar() {
     for (const d of ejercicios) {
       const done = estado[d.id] === true;
@@ -760,6 +761,9 @@
     const done = leer("aq.curso.v1").done;
     const superadas = cursoQA.filter((l) => done?.[l.index] === true).length;
     const listo = superadas === cursoQA.length && realizadas === actividades;
+    finalDisponible = listo;
+    el("contenidoFinal").hidden = !listo;
+    el("pendientesFinal").hidden = listo;
     el("preparacion").textContent =
       "Has superado " +
       superadas +
@@ -772,10 +776,10 @@
       " actividades. " +
       (listo
         ? "¡Es el momento de evaluarte!"
-        : "Te recomendamos terminar el temario antes de empezar. Puedes probar ahora para conocer tu nivel.");
+        : "Evaluación bloqueada. Para desbloquearla, supera todas las lecciones y completa la teoría y las prácticas de las cuatro clases.");
     el("irFinal").textContent = listo
       ? "¡Temario completado! Haz la evaluación final"
-      : "Evaluación final · 40 preguntas";
+      : "Evaluación final bloqueada · Ver requisitos";
     barra.max = actividades;
     barra.value = realizadas;
     const porcentaje =
@@ -807,7 +811,8 @@
   actualizar();
   window.addEventListener("pageshow", actualizar);
   window.addEventListener("storage", (e) => {
-    if (e.key === "aq.nvda.imagenes.v1" || e.key === "aq.curso.v1")
+    if (e.key === clave || e.key === null) estado = leer(clave);
+    if ([clave, "aq.nvda.imagenes.v1", "aq.curso.v1", null].includes(e.key))
       actualizar();
   });
   function iniciarClase(n, lista) {
@@ -1116,6 +1121,7 @@
       repetir.textContent = "Repasar fallos (" + total + ")";
     }
     function simular(lista, repaso = false, respuestas = []) {
+      if (completa && !finalDisponible) return;
       const puntua = completa && !repaso;
       nota.replaceChildren();
       inicio.hidden = true;
@@ -1154,6 +1160,7 @@
       }
       examen.onsubmit = (e) => {
         e.preventDefault();
+        if (completa && !finalDisponible) return;
         respuestas.push(Number(new FormData(examen).get("opcion")));
         if (++indice < lista.length) {
           if (puntua) {

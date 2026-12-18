@@ -122,11 +122,60 @@ test("Cuestionario QA en orden fijo, corrección y repaso independiente", async 
   await expect(page.locator("#repetirQA")).toBeDisabled();
   await expect(page.locator("#actividades")).toContainText("0 de 63");
 });
+const prepararClases = require("./progreso.cjs");
+async function academia(page, total) {
+  await page.evaluate(
+    (n) =>
+      localStorage.setItem(
+        "aq.curso.v1",
+        JSON.stringify({
+          version: 2,
+          done: Object.fromEntries(
+            Array.from({ length: n }, (_, i) => [i, true]),
+          ),
+        }),
+      ),
+    total,
+  );
+}
+test("El enlace directo exige todas las lecciones y prácticas, incluso al reanudar", async ({
+  page,
+}) => {
+  await page.goto("/clases.html#final");
+  const iniciar = page.locator("#nuevoFinal");
+  await expect(iniciar).toBeHidden();
+  await expect(page.locator("#nuevoQA")).toBeVisible();
+  await expect(page.locator("#nuevo4")).toBeVisible();
+  await prepararClases(page, true);
+  await academia(page, 21);
+  await page.reload();
+  await expect(iniciar).toBeHidden();
+  await expect(page.locator("#preparacion")).toContainText("21 de 22");
+  await academia(page, 22);
+  await prepararClases(page, false);
+  await page.reload();
+  await expect(iniciar).toBeHidden();
+  await expect(page.locator("#preparacion")).toContainText("62 de 63");
+  await page.click("#pr-salto summary");
+  await page.check("#pr-salto input");
+  await iniciar.click();
+  await page.locator("#examenFinal input").first().check();
+  await page.click("#examenFinal button");
+  await page.uncheck("#pr-salto input");
+  await expect(page.locator("#examenFinal")).toBeHidden();
+  await page.reload();
+  await expect(iniciar).toBeHidden();
+  await page.locator("#pr-salto").evaluate((d) => (d.open = true));
+  await page.check("#pr-salto input");
+  await expect(iniciar).toContainText("pregunta 2");
+});
 test("Evaluación completa, pausa, cobertura del temario y nota independiente", async ({
   page,
 }) => {
   test.slow();
   await page.setViewportSize({ width: 320, height: 680 });
+  await prepararClases(page, true);
+  await academia(page, 22);
   await page.goto("/");
   await page.click("#accesoFinal");
   await page.click("#nuevoFinal");
@@ -168,5 +217,5 @@ test("Evaluación completa, pausa, cobertura del temario y nota independiente", 
   await expect(page.locator("#ultimaFinal")).toHaveText(nota);
   await expect(page.locator("#repetirFinal")).toBeEnabled();
   await expect(page.locator("#repetirQA")).toBeDisabled();
-  await expect(page.locator("#actividades")).toContainText("0 de 63");
+  await expect(page.locator("#actividades")).toContainText("63 de 63");
 });

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Mis clases · ACCESS QA</title>
     <style>
+      #pendientesFinal[hidden] { display: none; }
       * {
         box-sizing: border-box;
       }
@@ -1578,29 +1579,35 @@
       <section id="final" aria-labelledby="tituloFinal">
         <small>CIERRE DEL TEMARIO · 40 PREGUNTAS</small>
         <h2 id="tituloFinal">Evaluación final de accesibilidad</h2>
-        <p id="preparacion"></p>
-        <p>
-          Comprueba lo que recuerdas con las 10 preguntas del curso, una por
-          cada lección de la Academia y dos por clase. El orden cambia en cada
-          intento. Selecciona una respuesta y pulsa Continuar.
-        </p>
-        <p>
-          El objetivo orientativo es alcanzar 32 de 40 aciertos (80 %). Verás
-          los resultados por tema al terminar. Completa también las prácticas
-          con teclado y lector para comprobar tus habilidades.
-        </p>
-        <p>
-          Sin límite de tiempo. Cada vez que avances se guardará tu posición en
-          este navegador. El repaso de fallos no modifica la nota del último
-          intento completo.
-        </p>
-        <p id="ultimaFinal"></p>
-        <div id="inicioFinal">
-          <button id="nuevoFinal">Empezar evaluación final</button>
-          <button id="repetirFinal">Repasar fallos</button>
+        <p id="preparacion" role="status"></p>
+        <nav id="pendientesFinal" aria-label="Completar el temario">
+          <a href="index.html">Volver a la Academia</a
+          ><a href="#avance">Revisar mis clases y prácticas</a>
+        </nav>
+        <div id="contenidoFinal" hidden>
+          <p>
+            Comprueba lo que recuerdas con las 10 preguntas del curso, una por
+            cada lección de la Academia y dos por clase. El orden cambia en cada
+            intento. Selecciona una respuesta y pulsa Continuar.
+          </p>
+          <p>
+            El objetivo orientativo es alcanzar 32 de 40 aciertos (80 %). Verás
+            los resultados por tema al terminar. Completa también las prácticas
+            con teclado y lector para comprobar tus habilidades.
+          </p>
+          <p>
+            Sin límite de tiempo. Cada vez que avances se guardará tu posición
+            en este navegador. El repaso de fallos no modifica la nota del
+            último intento completo.
+          </p>
+          <p id="ultimaFinal"></p>
+          <div id="inicioFinal">
+            <button id="nuevoFinal">Empezar evaluación final</button>
+            <button id="repetirFinal">Repasar fallos</button>
+          </div>
+          <form id="examenFinal" hidden></form>
+          <div id="notaFinal" tabindex="-1"></div>
         </div>
-        <form id="examenFinal" hidden></form>
-        <div id="notaFinal" tabindex="-1"></div>
       </section>
       <section id="repaso">
         <small>PRÁCTICA LIBRE</small>
